@@ -1,0 +1,3193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elleio Content Studio</title>
+  <link rel="icon" type="image/jpeg" href="https://imglink.cc/cdn/ivioZoGQ3v.jpeg" />
+  <link rel="shortcut icon" type="image/jpeg" href="https://imglink.cc/cdn/ivioZoGQ3v.jpeg" />
+  <link rel="apple-touch-icon" href="https://imglink.cc/cdn/ivioZoGQ3v.jpeg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --bg-ivory: #F4EFE6;
+      --bg-pearl: #FAF8F3;
+      --surface-glass: rgba(255, 255, 255, 0.72);
+      --surface-glass-strong: rgba(255, 255, 255, 0.88);
+      --surface-recessed: rgba(242, 238, 230, 0.65);
+      --border-subtle: rgba(37, 34, 30, 0.08);
+      --border-glass: rgba(255, 255, 255, 0.78);
+      --text-primary: #25221E;
+      --text-secondary: #5E5951;
+      --text-muted: #8B847A;
+      --accent-lavender: #84769E;
+      --accent-lavender-soft: rgba(132, 118, 158, 0.14);
+      --accent-dusty-blue: #657F98;
+      --accent-dusty-blue-soft: rgba(101, 127, 152, 0.14);
+      --status-sage: #4F6F5E;
+      --status-amber: #9A743B;
+      --status-rose: #A25252;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-pill: 9999px;
+      --shadow-glass: 0 10px 30px -10px rgba(37, 34, 30, 0.08), 0 1px 0 0 rgba(255, 255, 255, 0.85) inset;
+      --shadow-glass-float: 0 20px 44px -14px rgba(37, 34, 30, 0.14), 0 1px 0 0 rgba(255, 255, 255, 0.9) inset;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      background-color: var(--bg-ivory);
+      overflow-x: hidden;
+    }
+
+    /* Main Application Background: Warm Ivory + Subtle Lavender & Dusty-Blue Ambient Lighting */
+    body {
+      position: relative;
+      background-image:
+        radial-gradient(ellipse 65% 55% at 14% 12%, rgba(132, 118, 158, 0.17) 0%, rgba(132, 118, 158, 0) 68%),
+        radial-gradient(ellipse 58% 50% at 86% 18%, rgba(101, 127, 152, 0.15) 0%, rgba(101, 127, 152, 0) 68%),
+        radial-gradient(ellipse 62% 52% at 62% 88%, rgba(132, 118, 158, 0.12) 0%, rgba(101, 127, 152, 0.08) 45%, rgba(244, 239, 230, 0) 74%),
+        linear-gradient(180deg, #F8F4EC 0%, #F3EEE4 55%, #EDE8DE 100%);
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+    }
+
+    /* Translucent Glass Sidebar Panel */
+    aside.w-72.shrink-0.hidden.lg\:block.border-r {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.56) 0%, rgba(250, 247, 241, 0.44) 100%);
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      border-right: 1px solid rgba(255, 255, 255, 0.72);
+      box-shadow:
+        12px 0 36px -18px rgba(37, 34, 30, 0.14),
+        inset -1px 0 0 rgba(101, 127, 152, 0.12),
+        inset 1px 0 0 rgba(255, 255, 255, 0.85),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .font-editorial { font-family: var(--font-serif); letter-spacing: -0.01em; }
+
+    .glass-panel {
+      background: var(--surface-glass);
+      backdrop-filter: blur(18px) saturate(135%);
+      -webkit-backdrop-filter: blur(18px) saturate(135%);
+      border: 1px solid var(--border-glass);
+      box-shadow: var(--shadow-glass);
+      border-radius: var(--radius-lg);
+    }
+
+    .glass-panel-strong {
+      background: var(--surface-glass-strong);
+      backdrop-filter: blur(24px) saturate(145%);
+      -webkit-backdrop-filter: blur(24px) saturate(145%);
+      border: 1px solid var(--border-glass);
+      box-shadow: var(--shadow-glass-float);
+      border-radius: var(--radius-lg);
+    }
+
+    .glass-inset {
+      background: var(--surface-recessed);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+
+    .studio-input, .studio-textarea, .studio-select {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(37, 34, 30, 0.13);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 0.85rem;
+      font-size: 0.875rem;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+    }
+    .studio-input:focus, .studio-textarea:focus, .studio-select:focus {
+      outline: none;
+      background: #FFFFFF;
+      border-color: var(--accent-lavender);
+      box-shadow: 0 0 0 3px var(--accent-lavender-soft);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.58rem 1.15rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.825rem;
+      font-weight: 500;
+      color: #FAF8F3;
+      background: #25221E;
+      border: 1px solid #25221E;
+      cursor: pointer;
+      transition: transform 150ms ease, background-color 150ms ease, opacity 150ms ease;
+    }
+    .btn-primary:hover:not(:disabled) { background: #3A352F; transform: translateY(-1px); }
+    .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-accent {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.58rem 1.15rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.825rem;
+      font-weight: 500;
+      color: #FFFFFF;
+      background: var(--accent-lavender);
+      border: 1px solid var(--accent-lavender);
+      cursor: pointer;
+      transition: transform 150ms ease, filter 150ms ease, opacity 150ms ease;
+    }
+    .btn-accent:hover:not(:disabled) { filter: brightness(0.95); transform: translateY(-1px); }
+    .btn-accent:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.5rem 0.95rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(37, 34, 30, 0.14);
+      cursor: pointer;
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+    .btn-secondary:hover:not(:disabled) { background: rgba(255, 255, 255, 0.95); border-color: rgba(37, 34, 30, 0.25); }
+    .btn-secondary:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-danger-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 0.45rem 0.7rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      color: var(--status-rose);
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    .btn-danger-ghost:hover { background: rgba(162, 82, 82, 0.08); border-color: rgba(162, 82, 82, 0.2); }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      width: 100%;
+      padding: 0.58rem 0.85rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+    }
+    .nav-item:hover { background: rgba(255, 255, 255, 0.55); color: var(--text-primary); }
+    .nav-item.active {
+      background: rgba(255, 255, 255, 0.84);
+      color: var(--text-primary);
+      font-weight: 500;
+      border-color: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 2px 10px -4px rgba(37, 34, 30, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.72rem;
+      font-weight: 500;
+      background: rgba(255, 255, 255, 0.68);
+      border: 1px solid rgba(37, 34, 30, 0.09);
+      color: var(--text-primary);
+    }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-fade { animation: fadeIn 220ms ease forwards; }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid currentColor;
+      border-top-color: transparent;
+      border-radius: 50%;
+      animation: spin 650ms linear infinite;
+      display: inline-block;
+    }
+
+    .code-block {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.75rem;
+      line-height: 1.55;
+      background: #23201C;
+      color: #F4EFE6;
+      border-radius: var(--radius-md);
+      padding: 1rem 1.15rem;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(37, 34, 30, 0.16); border-radius: 999px; }
+  </style>
+</head>
+<body>
+  <div id="app-root" class="min-h-screen flex flex-col"></div>
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-[calc(100%-2rem)] pointer-events-none"></div>
+  <div id="modal-root"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      signInWithCustomToken,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      collection,
+      onSnapshot,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    /* =========================================================================
+       1. CONSTANTS, BRAND DNA SEEDS & CONFIG
+       ========================================================================= */
+
+    const BRAND_IDS = {
+      FDB: 'faceless-digital-business-journal',
+      KK: 'kinder-klub'
+    };
+
+    const APP_ID = typeof __app_id !== 'undefined' ? __app_id : 'elleio-content-studio';
+
+    const ELLEIO_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyBVhGO8ardPhbwih-vBfKrsNfTWbbg1gC8",
+      authDomain: "elleiocontentstudio.firebaseapp.com",
+      projectId: "elleiocontentstudio",
+      storageBucket: "elleiocontentstudio.firebasestorage.app",
+      messagingSenderId: "185419236972",
+      appId: "1:185419236972:web:563f7a1d19f6ec6b077a49"
+    };
+
+    const DIRECT_OWNER_USER = {
+      uid: 'b5gE7lAMiTNtpegGcBYpDnuLOX22',
+      email: 'Ellea Ellena'
+    };
+
+    const NAV_ITEMS = [
+      { id: 'dashboard', label: 'Dashboard', icon: 'dashboard', status: 'active' },
+      { id: 'ai-director', label: 'AI Director', icon: 'director', status: 'active' },
+      { id: 'brainstorm', label: 'Brainstorm Studio', icon: 'brainstorm', status: 'active' },
+      { id: 'pov-generator', label: 'POV Generator', icon: 'pov', status: 'active' },
+      { id: 'content-library', label: 'Content Library', icon: 'library', status: 'active' },
+      { id: 'planner', label: 'Content Planner', icon: 'calendar', status: 'active' },
+      { id: 'analytics', label: 'Analytics', icon: 'analytics', status: 'active' },
+      { id: 'brand-dna', label: 'Brand DNA & Settings', icon: 'dna', status: 'active' }
+    ];
+
+    const CONTENT_STATUSES = [
+      { id: 'idea', label: 'Idea' },
+      { id: 'brainstorming', label: 'Brainstorming' },
+      { id: 'draft', label: 'Draft' },
+      { id: 'review', label: 'Review' },
+      { id: 'approved', label: 'Approved' },
+      { id: 'scheduled', label: 'Scheduled' },
+      { id: 'published', label: 'Published' },
+      { id: 'archived', label: 'Archived' }
+    ];
+
+    const CONTENT_PLATFORMS = ['Threads', 'Instagram', 'Facebook'];
+    const CONTENT_FORMATS = ['Short Post', 'Medium Post', 'Long Post', 'Multi-Post Sequence', 'Carousel', 'Story / Caption'];
+
+    const INITIAL_BRAND_SEEDS = {
+      [BRAND_IDS.FDB]: {
+        name: 'Faceless Digital Business Journal',
+        shortName: 'Faceless Digital Biz',
+        identity: 'A faceless digital business creator sharing perspectives, insights and experiences about building digital businesses.',
+        language: 'Natural Manglish — a mix of English and Bahasa Melayu.',
+        audience: [
+          'Aspiring digital entrepreneurs',
+          'Beginners interested in digital products',
+          'Women exploring online business',
+          'People interested in digital income opportunities',
+          'Potential buyers and resellers'
+        ],
+        voice: [
+          'Conversational', 'Natural', 'Relatable', 'Honest', 'Observational',
+          'Thought-provoking', 'Confident without sounding arrogant', 'Not overly polished', 'Not generic AI writing'
+        ],
+        writingPreferences: [
+          'Use natural expressions such as I, you, korang and heyy where appropriate.',
+          'Avoid robotic corporate language.',
+          'Avoid generic motivational quotes.',
+          'Avoid exaggerated income claims.',
+          'Never fabricate sales, testimonials or personal achievements.',
+          'Do not pretend the creator has experienced something that has not been provided as context.'
+        ],
+        contentPillars: [
+          { id: 'fdb-p1', title: 'Digital Business Perspectives', description: 'Candid takes on building real digital businesses beyond surface-level hype.' },
+          { id: 'fdb-p2', title: 'Digital Product Education', description: 'Clear breakdowns of creating, positioning, and selling digital products.' },
+          { id: 'fdb-p3', title: 'Business Reality & Lessons', description: 'Honest reflections on what building online actually takes day to day.' },
+          { id: 'fdb-p4', title: 'Rebuilding Journey', description: 'Grounded observations on starting fresh, refining systems, and staying steady.' },
+          { id: 'fdb-p5', title: 'Buyer & Reseller Education', description: 'Helping potential buyers and resellers make informed, realistic decisions.' },
+          { id: 'fdb-p6', title: 'Business Opportunities', description: 'Exploring practical digital income avenues without exaggerated promises.' }
+        ],
+        products: []
+      },
+      [BRAND_IDS.KK]: {
+        name: 'Kinder Klub',
+        shortName: 'Kinder Klub',
+        identity: 'An educational brand offering interactive digital learning experiences and educational resources for children.',
+        language: 'Natural Bahasa Melayu with English where appropriate.',
+        audience: ['Parents, especially parents of children aged 3–12'],
+        voice: [
+          'Warm', 'Helpful', 'Parent-friendly', 'Educational',
+          'Reassuring', 'Conversational', 'Trustworthy', 'Not overly sales-oriented'
+        ],
+        writingPreferences: [
+          'Use warm, reassuring, parent-friendly Bahasa Melayu with natural English educational terms where helpful.',
+          'Focus on supporting parents without guilt-tripping or pressure.',
+          'Keep explanations practical, clear, and age-appropriate.',
+          'Never sound overly pushy or sales-oriented.',
+          'Never mix Kinder Klub topics with Faceless Digital Business Journal content.'
+        ],
+        contentPillars: [
+          { id: 'kk-p1', title: 'Parent POV', description: 'Relatable everyday perspectives from parents navigating learning at home.' },
+          { id: 'kk-p2', title: "Children's Learning & Development", description: 'Age-appropriate insights on how children aged 3–12 build confidence and skills.' },
+          { id: 'kk-p3', title: 'Learning Through Play', description: 'Showing how interactive play makes early and primary learning enjoyable.' },
+          { id: 'kk-p4', title: 'Educational Tips', description: 'Simple, practical learning routines and study tips parents can try immediately.' },
+          { id: 'kk-p5', title: 'Product Demonstrations', description: 'Clear walkthroughs of Kindy Klub, Maths Klub, and Bahasa Klub activities.' },
+          { id: 'kk-p6', title: 'Parent Problems & Solutions', description: 'Addressing common homework, focus, and screen-time concerns with calm solutions.' }
+        ],
+        products: [
+          { id: 'kk-prod-1', name: 'Kindy Klub', targetAge: 'Ages 3–6', description: '16 topics and 88 interactive games designed for early learners.' },
+          { id: 'kk-prod-2', name: 'Maths Klub', targetAge: 'Primary 1–6', description: 'Mathematics games and quizzes for Primary 1–6 students.' },
+          { id: 'kk-prod-3', name: 'Bahasa Klub', targetAge: 'Primary & Secondary', description: 'Bahasa Melayu learning resources for primary and secondary students.' }
+        ]
+      }
+    };
+
+    const AI_PROVIDERS = {
+      gemini: {
+        id: 'gemini',
+        name: 'Google Gemini API',
+        models: [
+          { id: 'gemini-3-flash-preview', label: 'Gemini 3 Flash Preview', supportsGrounding: true },
+          { id: 'gemini-2.5-flash', label: 'Gemini 2.5 Flash', supportsGrounding: true },
+          { id: 'gemini-2.5-pro', label: 'Gemini 2.5 Pro', supportsGrounding: true }
+        ]
+      }
+    };
+
+    const AI_ROLES = {
+      trend_thinker: {
+        id: 'trend_thinker',
+        name: 'Trend & Opportunity Thinker',
+        shortName: 'Trends',
+        icon: 'globe',
+        description: 'Identifies audience questions, under-discussed angles, and content opportunities while separating verified facts from speculation.',
+        systemDirective: 'ROLE: TREND & OPPORTUNITY THINKER. Explore relevant audience questions and under-discussed angles. Separate observed facts from speculation. Never fabricate viral stats or live trends.'
+      },
+      pov_strategist: {
+        id: 'pov_strategist',
+        name: 'POV Strategist',
+        shortName: 'POV',
+        icon: 'pov',
+        description: 'Finds the central argument behind raw ideas, uncovers contradictions, and challenges obvious or shallow opinions.',
+        systemDirective: 'ROLE: POV STRATEGIST. Extract strong central arguments, overlooked problems, and grounded contrarian views without cheap rage-bait.'
+      },
+      content_writer: {
+        id: 'content_writer',
+        name: 'Content Writer',
+        shortName: 'Writer',
+        icon: 'feather',
+        description: 'Turns approved angles into natural, human-sounding Threads posts matching the active brand language and tone.',
+        systemDirective: 'ROLE: CONTENT WRITER. Write natural, conversational, human-sounding Threads posts matching the active brand voice. Never use generic AI hype or fabricate achievements.'
+      },
+      brainstorm_partner: {
+        id: 'brainstorm_partner',
+        name: 'Brainstorm Partner',
+        shortName: 'Brainstorm',
+        icon: 'brainstorm',
+        description: 'Thinks collaboratively with you—organises raw thoughts, asks sharp follow-up questions, and challenges weak assumptions.',
+        systemDirective: 'ROLE: BRAINSTORM PARTNER. Think WITH the owner. Organise thoughts, ask 1-2 sharp follow-up questions, and suggest distinct directions before rushing to write a finished post.'
+      },
+      content_critic: {
+        id: 'content_critic',
+        name: 'Content Critic',
+        shortName: 'Critic',
+        icon: 'shield',
+        description: 'Reviews drafts for perspective strength, hook effectiveness, naturalness, repetition, and generic AI phrasing.',
+        systemDirective: 'ROLE: CONTENT CRITIC. Give honest, constructive critique on perspective strength, originality, hook clarity, voice naturalness, and AI phrasing. Suggest line-level improvements.'
+      },
+      performance_analyst: {
+        id: 'performance_analyst',
+        name: 'Performance Analyst',
+        shortName: 'Analyst',
+        icon: 'analytics',
+        description: 'Analyses real stored publishing records and performance snapshots, distinguishing real evidence from assumptions.',
+        systemDirective: 'ROLE: PERFORMANCE ANALYST. Analyse ONLY the actual stored posts and performance snapshots provided. Never invent metrics. Distinguish zero from unavailable data.'
+      }
+    };
+
+    const DEFAULT_AI_SETTINGS = {
+      provider: 'gemini',
+      selectedModel: 'gemini-3-flash-preview',
+      transportMode: typeof __firebase_config !== 'undefined' ? 'canvas-runtime' : 'direct-key',
+      backendUrl: '',
+      generationPreferences: {
+        temperature: 0.75,
+        enableSearchGrounding: true
+      }
+    };
+
+    const FIRESTORE_RULES_TEMPLATE = `rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwnerPath(userId) {
+      return userId == 'b5gE7lAMiTNtpegGcBYpDnuLOX22';
+    }
+    function isAllowedCollection(name) {
+      return name in [
+        'users', 'brands', 'brainstormSessions', 'contentIdeas',
+        'contentDrafts', 'contentVersions', 'contentCalendar',
+        'publishedPosts', 'performanceRecords', 'aiSettings'
+      ];
+    }
+    match /artifacts/{appId}/users/{userId}/{collectionName}/{docId} {
+      allow read, write: if isOwnerPath(userId) && isAllowedCollection(collectionName);
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}`;
+
+    const LOCAL_GEMINI_KEY_STORAGE = 'elleio_browser_gemini_api_key';
+
+    function getLocalGeminiKey() {
+      try { return (window.localStorage.getItem(LOCAL_GEMINI_KEY_STORAGE) || '').trim(); } catch (_) { return ''; }
+    }
+    function setLocalGeminiKey(key) {
+      try { window.localStorage.setItem(LOCAL_GEMINI_KEY_STORAGE, key.trim()); return true; } catch (_) { return false; }
+    }
+    function clearLocalGeminiKey() {
+      try { window.localStorage.removeItem(LOCAL_GEMINI_KEY_STORAGE); } catch (_) {}
+    }
+    function maskApiKey(key) {
+      if (!key || key.length < 10) return 'Saved';
+      return `${key.slice(0, 6)}••••••••${key.slice(-4)}`;
+    }
+
+    function iconSvg(name, className = 'w-4 h-4') {
+      const icons = {
+        dashboard: `<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h3A1.5 1.5 0 0 1 10 5.5v4A1.5 1.5 0 0 1 8.5 11h-3A1.5 1.5 0 0 1 4 9.5v-4ZM14 5.5A1.5 1.5 0 0 1 15.5 4h3A1.5 1.5 0 0 1 20 5.5v1A1.5 1.5 0 0 1 18.5 8h-3A1.5 1.5 0 0 1 14 6.5v-1ZM14 12.5a1.5 1.5 0 0 1 1.5-1.5h3a1.5 1.5 0 0 1 1.5 1.5v6a1.5 1.5 0 0 1-1.5 1.5h-3a1.5 1.5 0 0 1-1.5-1.5v-6ZM4 15.5A1.5 1.5 0 0 1 5.5 14h3a1.5 1.5 0 0 1 1.5 1.5v3A1.5 1.5 0 0 1 8.5 20h-3A1.5 1.5 0 0 1 4 18.5v-3Z"/>`,
+        director: `<circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/><circle cx="12" cy="12" r="2.5"/>`,
+        brainstorm: `<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.8 10.6c.5.4.8 1 .8 1.7V16h6v-.7c0-.7.3-1.3.8-1.7A6 6 0 0 0 12 3Z"/>`,
+        pov: `<path d="M4 7h16M4 12h11M4 17h8"/><circle cx="18" cy="15.5" r="2.5"/>`,
+        calendar: `<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M16 3v4M8 3v4M3 10h18"/>`,
+        library: `<path d="M5 4h10a2 2 0 0 1 2 2v14l-5-3-5 3V6a2 2 0 0 1 2-2Z"/><path d="M17 7h2a1 1 0 0 1 1 1v11"/>`,
+        analytics: `<path d="M4 19h16M7 15v-4M12 15V7M17 15v-6"/>`,
+        dna: `<path d="M7 4c0 4 10 4 10 8s-10 4-10 8M17 4c0 4-10 4-10 8s10 4 10 8M8.5 7h7M8.5 17h7"/>`,
+        plus: `<path d="M12 5v14M5 12h14"/>`,
+        trash: `<path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>`,
+        edit: `<path d="M15.5 4.5l4 4L9 19H5v-4L15.5 4.5Z"/>`,
+        check: `<path d="M5 12.5l4.5 4.5L19 7.5"/>`,
+        x: `<path d="M6 6l12 12M18 6L6 18"/>`,
+        shield: `<path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3Z"/>`,
+        copy: `<rect x="9" y="9" width="10" height="10" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>`,
+        menu: `<path d="M4 7h16M4 12h16M4 17h16"/>`,
+        arrowRight: `<path d="M5 12h14M13 6l6 6-6 6"/>`,
+        alert: `<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/>`,
+        send: `<path d="M21 3L10 14M21 3l-6 18-4-7-7-4 17-7Z"/>`,
+        refresh: `<path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/>`,
+        globe: `<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>`,
+        feather: `<path d="M20 4c-5 0-9.5 2.5-12 7l-3 9 9-3c4.5-2.5 7-7 7-13Z"/><path d="M14 10l-7 7"/>`,
+        search: `<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>`,
+        grid: `<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>`,
+        list: `<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>`,
+        history: `<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/>`,
+        duplicate: `<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>`,
+        chevronLeft: `<path d="M15 18l-6-6 6-6"/>`,
+        chevronRight: `<path d="M9 18l6-6-6-6"/>`
+      };
+      return `<svg class="${className}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name] || ''}</svg>`;
+    }
+
+    /* =========================================================================
+       2. APPLICATION STATE & HELPERS
+       ========================================================================= */
+
+    let firebaseApp = null;
+    let auth = null;
+    let db = null;
+    let activeUnsubscribers = [];
+
+    function createEmptyEditorForm(overrides = {}) {
+      return {
+        title: '',
+        status: 'draft',
+        platform: 'Threads',
+        format: 'Short Post',
+        contentPillar: '',
+        povAngle: '',
+        hook: '',
+        body: '',
+        cta: '',
+        tags: '',
+        notes: '',
+        ...overrides
+      };
+    }
+
+    const state = {
+      firebaseReady: false,
+      sandboxTokenAvailable: typeof __initial_auth_token !== 'undefined' && Boolean(__initial_auth_token),
+      authLoading: true,
+      user: null,
+      dbError: null,
+      dataLoading: true,
+      activeModule: 'dashboard',
+      activeBrandId: BRAND_IDS.FDB,
+      mobileMenuOpen: false,
+
+      brands: {},
+      contentIdeas: [],
+      contentDrafts: [],
+      contentVersions: [],
+      contentCalendar: [],
+      publishedPosts: [],
+      performanceRecords: [],
+      brainstormSessions: [],
+      aiSettings: JSON.parse(JSON.stringify(DEFAULT_AI_SETTINGS)),
+
+      // AI Director
+      aiTab: 'roles',
+      activeAiRole: 'brainstorm_partner',
+      aiRoleChats: {},
+      aiChatInput: '',
+      aiLoading: false,
+      aiTestResult: null,
+      localKeyInput: '',
+
+      // Brainstorm Studio
+      brainstorm: {
+        brainDump: '',
+        analysis: null,
+        angles: [],
+        selectedAngleIds: [],
+        chatHistory: [],
+        chatInput: '',
+        loading: false,
+        activeSessionId: null
+      },
+
+      // POV Generator & Threads Writer
+      pov: {
+        subject: '',
+        pillar: '',
+        goal: 'Spark thoughtful discussion',
+        concepts: [],
+        loading: false,
+        writerOpen: false,
+        writerSource: null,
+        writerFormat: 'Medium Post',
+        writerVariations: [],
+        writerLoading: false
+      },
+
+      // Content Library & Editor
+      library: {
+        subTab: 'drafts',
+        search: '',
+        statusFilter: 'all',
+        platformFilter: 'all',
+        viewMode: 'grid',
+        editorOpen: false,
+        editorDraftId: null,
+        editorTab: 'write',
+        editorForm: createEmptyEditorForm(),
+        aiSuggestion: null,
+        aiLoading: false
+      },
+
+      // Content Planner
+      planner: {
+        viewMode: 'week',
+        anchorDate: new Date().toISOString().slice(0, 10),
+        slotModalOpen: false,
+        editingSlotId: null,
+        slotForm: { title: '', draftId: '', scheduledDate: new Date().toISOString().slice(0, 10), scheduledTime: '10:00', platform: 'Threads', status: 'scheduled', notes: '' },
+        publishModalOpen: false,
+        publishForm: { contentId: '', calendarSlotId: '', title: '', platform: 'Threads', publishedAt: new Date().toISOString().slice(0, 10), postUrl: '', notes: '' }
+      },
+
+      // Analytics
+      analytics: {
+        dateRange: 'all',
+        platformFilter: 'all',
+        compareBrands: false,
+        snapshotModalOpen: false,
+        snapshotForm: { publishedPostId: '', views: '', likes: '', replies: '', reposts: '', quotes: '', profileVisits: '', follows: '', linkClicks: '', conversions: '', notes: '' },
+        analystQuestion: '',
+        analystResponse: '',
+        analystLoading: false
+      },
+
+      // Brand DNA
+      dnaTab: 'profile',
+      dnaForm: null,
+      dnaDirty: false
+    };
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const colors = {
+        success: 'border-emerald-300 bg-emerald-50 text-emerald-900',
+        error: 'border-rose-300 bg-rose-50 text-rose-900',
+        info: 'border-black/10 bg-white/95 text-[#25221E]'
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-md text-xs font-medium flex items-center gap-2.5 animate-fade ${colors[type] || colors.info}`;
+      el.innerHTML = `<span class="shrink-0">${iconSvg(type === 'error' ? 'alert' : 'check', 'w-4 h-4')}</span><span>${escapeHtml(message)}</span>`;
+      container.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 220); }, 3400);
+    }
+
+    function openConfirmModal(title, message, onConfirm, confirmLabel = 'Confirm') {
+      const root = document.getElementById('modal-root');
+      root.innerHTML = `
+        <div class="fixed inset-0 z-50 bg-black/30 backdrop-blur-sm flex items-center justify-center p-4">
+          <div class="glass-panel-strong max-w-md w-full p-6 space-y-4 animate-fade">
+            <h3 class="font-editorial text-2xl text-[#25221E]">${escapeHtml(title)}</h3>
+            <p class="text-sm text-[#5E5951] leading-relaxed">${escapeHtml(message)}</p>
+            <div class="flex justify-end gap-2 pt-2">
+              <button id="modal-cancel" class="btn-secondary">Cancel</button>
+              <button id="modal-confirm" class="btn-primary">${escapeHtml(confirmLabel)}</button>
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById('modal-cancel').onclick = () => { root.innerHTML = ''; };
+      document.getElementById('modal-confirm').onclick = async () => { root.innerHTML = ''; await onConfirm(); };
+    }
+
+    function formatDateShort(ts) {
+      if (!ts) return '—';
+      const d = ts?.toDate ? ts.toDate() : new Date(ts);
+      if (isNaN(d.getTime())) return '—';
+      return d.toLocaleDateString('en-MY', { day: 'numeric', month: 'short', year: 'numeric' });
+    }
+
+    function toTimestampMs(ts) {
+      if (!ts) return 0;
+      if (ts?.toDate) return ts.toDate().getTime();
+      const d = new Date(ts);
+      return isNaN(d.getTime()) ? 0 : d.getTime();
+    }
+
+    function getActiveBrand() {
+      return state.brands[state.activeBrandId] || {
+        id: state.activeBrandId,
+        brandId: state.activeBrandId,
+        ...INITIAL_BRAND_SEEDS[state.activeBrandId]
+      };
+    }
+
+    function getBrandItems(items, brandId = state.activeBrandId) {
+      if (!state.user) return [];
+      return (items || [])
+        .filter((item) => item.ownerId === state.user.uid && item.brandId === brandId)
+        .sort((a, b) => toTimestampMs(b.updatedAt || b.createdAt) - toTimestampMs(a.updatedAt || a.createdAt));
+    }
+
+    function resetTransientWorkspaces() {
+      state.aiChatInput = '';
+      state.aiTestResult = null;
+      state.brainstorm = {
+        brainDump: '',
+        analysis: null,
+        angles: [],
+        selectedAngleIds: [],
+        chatHistory: [],
+        chatInput: '',
+        loading: false,
+        activeSessionId: null
+      };
+      state.pov = {
+        subject: '',
+        pillar: '',
+        goal: 'Spark thoughtful discussion',
+        concepts: [],
+        loading: false,
+        writerOpen: false,
+        writerSource: null,
+        writerFormat: 'Medium Post',
+        writerVariations: [],
+        writerLoading: false
+      };
+      state.library.editorOpen = false;
+      state.library.editorDraftId = null;
+      state.library.aiSuggestion = null;
+      state.analytics.analystResponse = '';
+      syncDnaFormFromBrand();
+    }
+
+    function syncDnaFormFromBrand() {
+      const b = getActiveBrand();
+      state.dnaForm = {
+        name: b.name || '',
+        shortName: b.shortName || '',
+        identity: b.identity || '',
+        language: b.language || '',
+        audienceText: (b.audience || []).join('\n'),
+        voiceText: (b.voice || []).join(', '),
+        writingPreferencesText: (b.writingPreferences || []).join('\n'),
+        contentPillars: JSON.parse(JSON.stringify(b.contentPillars || [])),
+        products: JSON.parse(JSON.stringify(b.products || []))
+      };
+      state.dnaDirty = false;
+    }
+
+    /* =========================================================================
+       3. FIREBASE INITIALISATION, SEEDING & REAL-TIME SUBSCRIPTIONS
+       ========================================================================= */
+
+    function initFirebaseServices() {
+      try {
+        const config = typeof __firebase_config !== 'undefined'
+          ? JSON.parse(__firebase_config)
+          : ELLEIO_FIREBASE_CONFIG;
+        firebaseApp = initializeApp(config);
+        auth = getAuth(firebaseApp);
+        db = getFirestore(firebaseApp);
+        state.firebaseReady = true;
+      } catch (err) {
+        console.error('[Elleio] Firebase init error:', err);
+        state.firebaseReady = false;
+        state.dbError = err.message || 'Firebase initialisation failed.';
+      }
+    }
+
+    function getUserCol(name) {
+      return collection(db, 'artifacts', APP_ID, 'users', state.user.uid, name);
+    }
+
+    function getUserDoc(name, id) {
+      return doc(db, 'artifacts', APP_ID, 'users', state.user.uid, name, id);
+    }
+
+    async function seedInitialWorkspaceIfNeeded(user) {
+      try {
+        const userRef = doc(db, 'artifacts', APP_ID, 'users', user.uid, 'users', user.uid);
+        const userSnap = await getDoc(userRef);
+        if (!userSnap.exists()) {
+          await setDoc(userRef, {
+            ownerId: user.uid,
+            email: user.email || 'Ellea Ellena',
+            lastActiveBrandId: BRAND_IDS.FDB,
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp()
+          });
+        } else {
+          const savedBrand = userSnap.data()?.lastActiveBrandId;
+          if (savedBrand && INITIAL_BRAND_SEEDS[savedBrand]) {
+            state.activeBrandId = savedBrand;
+          }
+        }
+
+        for (const brandId of Object.keys(INITIAL_BRAND_SEEDS)) {
+          const brandRef = doc(db, 'artifacts', APP_ID, 'users', user.uid, 'brands', brandId);
+          const brandSnap = await getDoc(brandRef);
+          if (!brandSnap.exists()) {
+            await setDoc(brandRef, {
+              ...INITIAL_BRAND_SEEDS[brandId],
+              brandId,
+              ownerId: user.uid,
+              createdAt: serverTimestamp(),
+              updatedAt: serverTimestamp()
+            });
+          }
+        }
+
+        const aiRef = doc(db, 'artifacts', APP_ID, 'users', user.uid, 'aiSettings', 'default');
+        const aiSnap = await getDoc(aiRef);
+        if (!aiSnap.exists()) {
+          await setDoc(aiRef, {
+            ...DEFAULT_AI_SETTINGS,
+            ownerId: user.uid,
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp()
+          });
+        }
+      } catch (err) {
+        console.error('[Elleio] Seed error:', err);
+        state.dbError = `Firestore connection issue: ${err.message}`;
+      }
+    }
+
+    function clearSubscriptions() {
+      activeUnsubscribers.forEach((fn) => { try { fn(); } catch (_) {} });
+      activeUnsubscribers = [];
+    }
+
+    function subscribeToWorkspaceData(user) {
+      clearSubscriptions();
+      state.dataLoading = true;
+      state.dbError = null;
+
+      const collectionsMap = [
+        { name: 'brands', isMap: true },
+        { name: 'contentIdeas' },
+        { name: 'contentDrafts' },
+        { name: 'contentVersions' },
+        { name: 'contentCalendar' },
+        { name: 'publishedPosts' },
+        { name: 'performanceRecords' },
+        { name: 'brainstormSessions' },
+        { name: 'aiSettings', isSettings: true }
+      ];
+
+      let loadedCount = 0;
+
+      collectionsMap.forEach(({ name, isMap, isSettings }) => {
+        const ref = collection(db, 'artifacts', APP_ID, 'users', user.uid, name);
+        const unsub = onSnapshot(ref, (snap) => {
+          if (isMap) {
+            const map = {};
+            snap.forEach((d) => { map[d.id] = { id: d.id, ...d.data() }; });
+            state.brands = map;
+            if (!state.dnaDirty) syncDnaFormFromBrand();
+          } else if (isSettings) {
+            const defaultDoc = snap.docs.find((d) => d.id === 'default');
+            if (defaultDoc) {
+              state.aiSettings = {
+                ...DEFAULT_AI_SETTINGS,
+                ...defaultDoc.data(),
+                generationPreferences: {
+                  ...DEFAULT_AI_SETTINGS.generationPreferences,
+                  ...(defaultDoc.data().generationPreferences || {})
+                }
+              };
+            }
+          } else {
+            state[name] = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+          }
+
+          loadedCount++;
+          if (loadedCount >= collectionsMap.length) state.dataLoading = false;
+          render();
+        }, (err) => {
+          console.error(`[Elleio] Listener error (${name}):`, err);
+          state.dbError = `Firestore read error on ${name}: ${err.message}. Pastikan Firestore Rules sudah di-Publish di Firebase Console.`;
+          state.dataLoading = false;
+          render();
+        });
+        activeUnsubscribers.push(unsub);
+      });
+    }
+
+    async function switchBrand(brandId) {
+      if (!INITIAL_BRAND_SEEDS[brandId] || brandId === state.activeBrandId) return;
+      state.activeBrandId = brandId;
+      resetTransientWorkspaces();
+      render();
+      try {
+        await updateDoc(getUserDoc('users', state.user.uid), {
+          lastActiveBrandId: brandId,
+          updatedAt: serverTimestamp()
+        });
+      } catch (_) {}
+      showToast(`Switched workspace to ${getActiveBrand().name}`, 'info');
+    }
+
+    /* =========================================================================
+       4. AI DIRECTOR SERVICE LAYER (BRAND-ISOLATED)
+       ========================================================================= */
+
+    function buildBrandSystemInstruction(roleId, extraContext = '') {
+      const brand = getActiveBrand();
+      const role = AI_ROLES[roleId] || AI_ROLES.brainstorm_partner;
+      const recentDrafts = getBrandItems(state.contentDrafts).slice(0, 6).map((d) => `- ${d.title || 'Untitled'}: ${(d.hook || '').slice(0, 90)}`).join('\n');
+
+      return [
+        `You are the AI Director for Elleio Content Studio.`,
+        `STRICT WORKSPACE ISOLATION: You are ONLY working for "${brand.name}" (brandId: ${brand.brandId}). NEVER mention or bleed context from any other brand.`,
+        role.systemDirective,
+        `--- ACTIVE BRAND DNA ---`,
+        `Identity: ${brand.identity || ''}`,
+        `Language & Tone: ${brand.language || ''}`,
+        `Target Audience: ${(brand.audience || []).join('; ')}`,
+        `Voice Traits: ${(brand.voice || []).join(', ')}`,
+        `Writing Preferences:\n${(brand.writingPreferences || []).map((p) => `- ${p}`).join('\n')}`,
+        `Content Pillars:\n${(brand.contentPillars || []).map((p) => `- ${p.title}: ${p.description}`).join('\n')}`,
+        brand.products?.length ? `Products:\n${brand.products.map((p) => `- ${p.name} (${p.targetAge || ''}): ${p.description}`).join('\n')}` : '',
+        recentDrafts ? `Recent Content History (avoid repeating the exact same hooks):\n${recentDrafts}` : '',
+        extraContext ? `--- ADDITIONAL CONTEXT ---\n${extraContext}` : ''
+      ].filter(Boolean).join('\n\n');
+    }
+
+    async function callAiService({ roleId = 'brainstorm_partner', prompt, extraContext = '', expectJson = false }) {
+      const settings = state.aiSettings || DEFAULT_AI_SETTINGS;
+      const model = settings.selectedModel || 'gemini-3-flash-preview';
+      const systemText = buildBrandSystemInstruction(roleId, extraContext);
+      const temperature = Number(settings.generationPreferences?.temperature ?? 0.75);
+
+      const payload = {
+        systemInstruction: { parts: [{ text: systemText }] },
+        contents: [{ role: 'user', parts: [{ text: prompt }] }],
+        generationConfig: {
+          temperature,
+          ...(expectJson ? { responseMimeType: 'application/json' } : {})
+        }
+      };
+
+      if (
+        !expectJson &&
+        roleId === 'trend_thinker' &&
+        settings.generationPreferences?.enableSearchGrounding
+      ) {
+        payload.tools = [{ google_search: {} }];
+      }
+
+      const mode = settings.transportMode || (typeof __firebase_config !== 'undefined' ? 'canvas-runtime' : 'direct-key');
+      let response;
+
+      if (mode === 'cloud-function') {
+        if (!settings.backendUrl) {
+          throw new Error('Firebase Cloud Function URL belum diisi di AI Director → Model & Provider Settings.');
+        }
+        response = await fetch(settings.backendUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ appId: APP_ID, brandId: state.activeBrandId, model, payload })
+        });
+      } else if (mode === 'direct-key') {
+        const apiKey = getLocalGeminiKey();
+        if (!apiKey) {
+          throw new Error('Sila masukkan Gemini API Key anda di AI Director → Model & Provider Settings terlebih dahulu.');
+        }
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        response = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+      } else {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=`;
+        response = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+      }
+
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        const msg = data?.error?.message || data?.error || `HTTP ${response.status}`;
+        throw new Error(`AI Request failed: ${msg}`);
+      }
+
+      const text = data?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('\n').trim();
+      if (!text) throw new Error('AI returned an empty response. Please try again.');
+      return text;
+    }
+
+    function parseJsonSafe(raw) {
+      const cleaned = raw.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/\s*```$/i, '').trim();
+      return JSON.parse(cleaned);
+    }
+
+    /* =========================================================================
+       5. MODULE RENDERERS
+       ========================================================================= */
+
+    function renderDashboardView() {
+      const brand = getActiveBrand();
+      const ideas = getBrandItems(state.contentIdeas);
+      const drafts = getBrandItems(state.contentDrafts);
+      const calendar = getBrandItems(state.contentCalendar);
+      const published = getBrandItems(state.publishedPosts);
+
+      const upcomingSlots = calendar
+        .filter((s) => s.status !== 'published')
+        .sort((a, b) => (a.scheduledDate || '').localeCompare(b.scheduledDate || ''))
+        .slice(0, 4);
+
+      return `
+        <div class="space-y-6 animate-fade">
+          <div class="glass-panel p-6 md:p-7 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div class="space-y-1.5">
+              <p class="text-xs uppercase tracking-[0.14em] text-[#8B847A]">Active Workspace</p>
+              <h1 class="font-editorial text-3xl md:text-4xl text-[#25221E]">${escapeHtml(brand.name)}</h1>
+              <p class="text-sm text-[#5E5951] max-w-2xl">${escapeHtml(brand.identity)}</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button data-nav="brainstorm" class="btn-accent">${iconSvg('brainstorm', 'w-4 h-4')} New Brain Dump</button>
+              <button id="dash-new-draft" class="btn-primary">${iconSvg('plus', 'w-4 h-4')} New Draft</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            ${[
+              { label: 'Saved Ideas', val: ideas.length, nav: 'content-library' },
+              { label: 'Drafts', val: drafts.length, nav: 'content-library' },
+              { label: 'Scheduled Slots', val: upcomingSlots.length, nav: 'planner' },
+              { label: 'Published Posts', val: published.length, nav: 'analytics' }
+            ].map((k) => `
+              <button data-nav="${k.nav}" class="glass-panel p-5 text-left hover:bg-white/85 transition">
+                <p class="text-xs text-[#8B847A]">${k.label}</p>
+                <p class="font-editorial text-3xl text-[#25221E] mt-1">${k.val}</p>
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="glass-panel p-6 space-y-4">
+              <div class="flex items-center justify-between">
+                <h2 class="font-editorial text-2xl text-[#25221E]">Recent Drafts</h2>
+                <button data-nav="content-library" class="text-xs text-[#84769E] hover:underline">View all</button>
+              </div>
+              ${drafts.length === 0 ? `
+                <div class="glass-inset p-6 text-center text-sm text-[#8B847A]">No drafts for ${escapeHtml(brand.shortName)} yet. Start a brain dump or create a new draft.</div>
+              ` : `
+                <div class="space-y-2.5">
+                  ${drafts.slice(0, 4).map((d) => `
+                    <div class="glass-inset p-3.5 flex items-center justify-between gap-3">
+                      <div class="min-w-0">
+                        <p class="text-sm font-medium text-[#25221E] truncate">${escapeHtml(d.title || 'Untitled Draft')}</p>
+                        <p class="text-xs text-[#8B847A] capitalize">${escapeHtml(d.status || 'draft')} • ${escapeHtml(d.platform || 'Threads')} • ${formatDateShort(d.updatedAt)}</p>
+                      </div>
+                      <button data-open-draft="${d.id}" class="btn-secondary text-xs py-1.5 px-3 shrink-0">Edit</button>
+                    </div>
+                  `).join('')}
+                </div>
+              `}
+            </div>
+
+            <div class="glass-panel p-6 space-y-4">
+              <div class="flex items-center justify-between">
+                <h2 class="font-editorial text-2xl text-[#25221E]">Upcoming Schedule</h2>
+                <button data-nav="planner" class="text-xs text-[#84769E] hover:underline">Open planner</button>
+              </div>
+              ${upcomingSlots.length === 0 ? `
+                <div class="glass-inset p-6 text-center text-sm text-[#8B847A]">No upcoming scheduled posts for ${escapeHtml(brand.shortName)}.</div>
+              ` : `
+                <div class="space-y-2.5">
+                  ${upcomingSlots.map((s) => `
+                    <div class="glass-inset p-3.5 flex items-center justify-between gap-3">
+                      <div class="min-w-0">
+                        <p class="text-sm font-medium text-[#25221E] truncate">${escapeHtml(s.title || 'Planned Slot')}</p>
+                        <p class="text-xs text-[#8B847A]">${escapeHtml(s.scheduledDate || 'Unscheduled')} ${escapeHtml(s.scheduledTime || '')} • ${escapeHtml(s.platform || 'Threads')}</p>
+                      </div>
+                      <span class="pill-tag capitalize shrink-0">${escapeHtml(s.status || 'scheduled')}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              `}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAiDirectorView() {
+      const brand = getActiveBrand();
+      const settings = state.aiSettings;
+      const role = AI_ROLES[state.activeAiRole] || AI_ROLES.brainstorm_partner;
+      const chatKey = `${state.activeBrandId}:${state.activeAiRole}`;
+      const messages = state.aiRoleChats[chatKey] || [];
+      const savedKey = getLocalGeminiKey();
+
+      return `
+        <div class="space-y-6 animate-fade">
+          <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+            <div>
+              <p class="text-xs uppercase tracking-[0.14em] text-[#8B847A]">AI Director • ${escapeHtml(brand.shortName)}</p>
+              <h1 class="font-editorial text-3xl md:text-4xl text-[#25221E]">Editorial Intelligence</h1>
+            </div>
+            <div class="flex gap-2">
+              ${[
+                { id: 'roles', label: 'Specialist Roles' },
+                { id: 'settings', label: 'Model & API Key' },
+                { id: 'backend', label: 'Cloud Proxy' }
+              ].map((t) => `
+                <button data-ai-tab="${t.id}" class="${state.aiTab === t.id ? 'btn-primary' : 'btn-secondary'} text-xs">${t.label}</button>
+              `).join('')}
+            </div>
+          </div>
+
+          ${state.aiTab === 'roles' ? `
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+              ${Object.values(AI_ROLES).map((r) => `
+                <button data-ai-role="${r.id}" class="glass-panel p-4 text-left transition ${state.activeAiRole === r.id ? 'ring-2 ring-[#84769E]/50 bg-white/85' : 'hover:bg-white/75'}">
+                  <div class="flex items-center gap-2 text-[#25221E] font-medium text-sm">
+                    ${iconSvg(r.icon, 'w-4 h-4 text-[#84769E]')}
+                    <span class="truncate">${escapeHtml(r.name)}</span>
+                  </div>
+                  <p class="text-xs text-[#5E5951] mt-1.5 line-clamp-2">${escapeHtml(r.description)}</p>
+                </button>
+              `).join('')}
+            </div>
+
+            <div class="glass-panel p-5 md:p-6 space-y-4">
+              <div class="flex items-center justify-between gap-3 border-b border-black/5 pb-3">
+                <div>
+                  <h2 class="font-editorial text-2xl text-[#25221E]">${escapeHtml(role.name)}</h2>
+                  <p class="text-xs text-[#8B847A]">Scoped strictly to ${escapeHtml(brand.name)} DNA.</p>
+                </div>
+                ${messages.length ? `<button id="ai-clear-chat" class="btn-secondary text-xs">Clear</button>` : ''}
+              </div>
+
+              <div class="space-y-3 max-h-[380px] overflow-y-auto pr-1">
+                ${messages.length === 0 ? `
+                  <div class="glass-inset p-6 text-center text-sm text-[#8B847A]">
+                    Ask your ${escapeHtml(role.name)} anything about ${escapeHtml(brand.name)} — angles, hooks, critiques, or strategy.
+                  </div>
+                ` : messages.map((m, idx) => `
+                  <div class="p-4 rounded-xl text-sm whitespace-pre-wrap leading-relaxed ${m.role === 'user' ? 'bg-[#25221E] text-white ml-8' : 'glass-inset text-[#25221E] mr-4'}">
+                    <div class="text-[11px] opacity-65 mb-1 font-medium">${m.role === 'user' ? 'You' : escapeHtml(role.name)}</div>
+                    <div>${escapeHtml(m.text)}</div>
+                    ${m.role === 'assistant' ? `
+                      <div class="mt-3 pt-2 border-t border-black/5 flex gap-2">
+                        <button data-save-ai-draft="${idx}" class="btn-secondary text-xs py-1 px-2.5">Save as Draft</button>
+                      </div>
+                    ` : ''}
+                  </div>
+                `).join('')}
+              </div>
+
+              <div class="flex gap-2">
+                <textarea id="ai-chat-input" rows="2" class="studio-textarea" placeholder="Write your prompt or thought for ${escapeHtml(role.name)}...">${escapeHtml(state.aiChatInput)}</textarea>
+                <button id="ai-chat-send" class="btn-primary shrink-0 self-end" ${state.aiLoading ? 'disabled' : ''}>
+                  ${state.aiLoading ? '<span class="spinner"></span>' : iconSvg('send', 'w-4 h-4')}
+                  Send
+                </button>
+              </div>
+            </div>
+          ` : ''}
+
+          ${state.aiTab === 'settings' ? `
+            <div class="glass-panel p-6 space-y-5 max-w-2xl">
+              <div class="flex items-center justify-between gap-3">
+                <h2 class="font-editorial text-2xl text-[#25221E]">Provider & Model Configuration</h2>
+                <button id="ai-test-conn" class="btn-secondary text-xs" ${state.aiLoading ? 'disabled' : ''}>
+                  ${state.aiLoading ? '<span class="spinner"></span>' : iconSvg('refresh', 'w-3.5 h-3.5')}
+                  Test Connection
+                </button>
+              </div>
+
+              ${state.aiTestResult ? `
+                <div class="p-3.5 rounded-xl text-xs ${state.aiTestResult.ok ? 'bg-emerald-50 text-emerald-900 border border-emerald-200' : 'bg-rose-50 text-rose-900 border border-rose-200'}">
+                  ${escapeHtml(state.aiTestResult.message)}
+                </div>
+              ` : ''}
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-medium text-[#5E5951] mb-1">Default Model</label>
+                  <select id="ai-model-select" class="studio-select">
+                    ${AI_PROVIDERS.gemini.models.map((m) => `
+                      <option value="${m.id}" ${settings.selectedModel === m.id ? 'selected' : ''}>${escapeHtml(m.label)} (${m.id})</option>
+                    `).join('')}
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-medium text-[#5E5951] mb-1">Request Routing Mode</label>
+                  <select id="ai-mode-select" class="studio-select">
+                    <option value="canvas-runtime" ${settings.transportMode === 'canvas-runtime' ? 'selected' : ''}>Studio Preview Runtime (Gemini Preview)</option>
+                    <option value="direct-key" ${settings.transportMode === 'direct-key' ? 'selected' : ''}>Direct Gemini API Key (GitHub Pages)</option>
+                    <option value="cloud-function" ${settings.transportMode === 'cloud-function' ? 'selected' : ''}>Firebase Cloud Function Proxy</option>
+                  </select>
+                </div>
+              </div>
+
+              ${settings.transportMode !== 'cloud-function' ? `
+                <div class="glass-inset p-4 space-y-3">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <label class="text-xs font-semibold text-[#25221E]">Gemini API Key (Disimpan di Browser Anda Sahaja)</label>
+                    ${savedKey ? `<span class="pill-tag text-emerald-800">Active: ${escapeHtml(maskApiKey(savedKey))}</span>` : `<span class="pill-tag text-amber-800">Belum dimasukkan</span>`}
+                  </div>
+                  <p class="text-xs text-[#5E5951]">Tampal API key Gemini anda di sini bila dah deploy ke GitHub Pages. Key ini disimpan dalam browser anda sahaja — tidak dihantar ke GitHub atau Firestore.</p>
+                  <div class="flex gap-2">
+                    <input id="ai-local-key-input" type="password" class="studio-input" placeholder="AIzaSy..." value="${escapeHtml(state.localKeyInput)}" />
+                    <button id="ai-save-local-key" class="btn-accent shrink-0">Save Key</button>
+                    ${savedKey ? `<button id="ai-clear-local-key" class="btn-danger-ghost shrink-0">Clear</button>` : ''}
+                  </div>
+                </div>
+              ` : ''}
+
+              ${settings.transportMode === 'cloud-function' ? `
+                <div>
+                  <label class="block text-xs font-medium text-[#5E5951] mb-1">Cloud Function Proxy URL</label>
+                  <input id="ai-backend-url" type="url" class="studio-input" placeholder="https://us-central1-elleiocontentstudio.cloudfunctions.net/aiDirector" value="${escapeHtml(settings.backendUrl || '')}" />
+                </div>
+              ` : ''}
+
+              <div>
+                <label class="block text-xs font-medium text-[#5E5951] mb-1">Creativity / Temperature (${settings.generationPreferences?.temperature ?? 0.75})</label>
+                <input id="ai-temp-range" type="range" min="0.1" max="1.2" step="0.05" value="${settings.generationPreferences?.temperature ?? 0.75}" class="w-full accent-[#84769E]" />
+              </div>
+
+              <label class="flex items-center gap-2.5 text-xs text-[#5E5951] cursor-pointer">
+                <input id="ai-grounding-check" type="checkbox" ${settings.generationPreferences?.enableSearchGrounding ? 'checked' : ''} class="rounded accent-[#84769E]" />
+                Enable Google Search grounding for Trend & Opportunity Thinker
+              </label>
+
+              <div class="flex justify-end pt-2">
+                <button id="ai-save-settings" class="btn-primary">${iconSvg('check', 'w-4 h-4')} Save AI Settings</button>
+              </div>
+            </div>
+          ` : ''}
+
+          ${state.aiTab === 'backend' ? `
+            <div class="glass-panel p-6 space-y-4">
+              <h2 class="font-editorial text-2xl text-[#25221E]">Optional Server-Side Proxy</h2>
+              <p class="text-sm text-[#5E5951]">If you later prefer moving your Gemini API key off the browser onto Firebase Cloud Functions, deploy this proxy and select <strong>Firebase Cloud Function Proxy</strong> in Model & API Key settings.</p>
+              <div class="code-block">// firebase functions:secrets:set GEMINI_API_KEY
+// firebase deploy --only functions
+const { onRequest } = require("firebase-functions/v2/https");
+const { defineSecret } = require("firebase-functions/params");
+const GEMINI_API_KEY = defineSecret("GEMINI_API_KEY");
+
+exports.aiDirector = onRequest({ secrets: [GEMINI_API_KEY], cors: true }, async (req, res) => {
+  const { model = "gemini-3-flash-preview", payload } = req.body || {};
+  const url = \`https://generativelanguage.googleapis.com/v1beta/models/\${model}:generateContent?key=\${GEMINI_API_KEY.value()}\`;
+  const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+  return res.status(r.status).json(await r.json());
+});</div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function renderBrainstormView() {
+      const brand = getActiveBrand();
+      const bs = state.brainstorm;
+      const savedSessions = getBrandItems(state.brainstormSessions);
+
+      return `
+        <div class="space-y-6 animate-fade">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <p class="text-xs uppercase tracking-[0.14em] text-[#8B847A]">Brainstorm Studio • ${escapeHtml(brand.shortName)}</p>
+              <h1 class="font-editorial text-3xl md:text-4xl text-[#25221E]">From Raw Thought to Sharp Angle</h1>
+            </div>
+            <div class="flex gap-2">
+              <button id="bs-save-session" class="btn-secondary text-xs">${iconSvg('check', 'w-3.5 h-3.5')} Save Session</button>
+              <button id="bs-reset" class="btn-secondary text-xs">New Session</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <div class="lg:col-span-2 space-y-5">
+              <div class="glass-panel p-5 space-y-3">
+                <label class="text-xs font-semibold uppercase tracking-wider text-[#8B847A]">1. Brain Dump</label>
+                <textarea id="bs-dump-input" rows="4" class="studio-textarea" placeholder="Tulis apa saja fikiran mentah, pemerhatian harian, atau soalan audiens untuk ${escapeHtml(brand.name)}...">${escapeHtml(bs.brainDump)}</textarea>
+                <div class="flex flex-wrap gap-2">
+                  <button id="bs-analyse-btn" class="btn-primary" ${bs.loading ? 'disabled' : ''}>
+                    ${bs.loading ? '<span class="spinner"></span>' : iconSvg('brainstorm', 'w-4 h-4')}
+                    Analyse & Generate Angles
+                  </button>
+                </div>
+              </div>
+
+              ${bs.analysis ? `
+                <div class="glass-panel p-5 space-y-3">
+                  <h2 class="font-editorial text-2xl text-[#25221E]">2. Editorial Analysis</h2>
+                  <p class="text-sm text-[#5E5951] leading-relaxed">${escapeHtml(bs.analysis.summary || '')}</p>
+                  ${bs.analysis.questions?.length ? `
+                    <div class="glass-inset p-3.5 space-y-1.5">
+                      <p class="text-xs font-semibold text-[#25221E]">Follow-up Questions to Sharpen Your Take:</p>
+                      <ul class="list-disc pl-5 text-xs text-[#5E5951] space-y-1">
+                        ${bs.analysis.questions.map((q) => `<li>${escapeHtml(q)}</li>`).join('')}
+                      </ul>
+                    </div>
+                  ` : ''}
+                </div>
+              ` : ''}
+
+              ${bs.angles.length ? `
+                <div class="space-y-3">
+                  <h2 class="font-editorial text-2xl text-[#25221E]">3. Suggested Content Angles</h2>
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                    ${bs.angles.map((a, idx) => `
+                      <div class="glass-panel p-4 flex flex-col justify-between gap-3">
+                        <div class="space-y-1.5">
+                          <span class="pill-tag">${escapeHtml(a.pillar || 'Editorial Angle')}</span>
+                          <h3 class="text-sm font-semibold text-[#25221E]">${escapeHtml(a.title)}</h3>
+                          <p class="text-xs text-[#5E5951] leading-relaxed">${escapeHtml(a.angle)}</p>
+                          ${a.hookIdea ? `<p class="text-xs italic text-[#84769E]">Hook: "${escapeHtml(a.hookIdea)}"</p>` : ''}
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 pt-2 border-t border-black/5">
+                          <button data-bs-save-idea="${idx}" class="btn-secondary text-xs py-1 px-2.5">Save Idea</button>
+                          <button data-bs-draft-angle="${idx}" class="btn-accent text-xs py-1 px-2.5">Open in Editor</button>
+                        </div>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              ` : ''}
+
+              <div class="glass-panel p-5 space-y-3">
+                <h2 class="font-editorial text-2xl text-[#25221E]">Collaborative Follow-Up Chat</h2>
+                <div class="space-y-2.5 max-h-60 overflow-y-auto">
+                  ${bs.chatHistory.length === 0 ? `<p class="text-xs text-[#8B847A]">Push back on an angle or ask your Brainstorm Partner to explore a different perspective.</p>` : bs.chatHistory.map((m) => `
+                    <div class="p-3 rounded-xl text-xs whitespace-pre-wrap ${m.role === 'user' ? 'bg-[#25221E] text-white ml-8' : 'glass-inset text-[#25221E] mr-4'}">${escapeHtml(m.text)}</div>
+                  `).join('')}
+                </div>
+                <div class="flex gap-2">
+                  <input id="bs-chat-input" class="studio-input" placeholder="Refine direction, challenge an angle..." value="${escapeHtml(bs.chatInput)}" />
+                  <button id="bs-chat-send" class="btn-primary shrink-0" ${bs.loading ? 'disabled' : ''}>Send</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="glass-panel p-5 space-y-3 h-fit">
+              <h2 class="font-editorial text-2xl text-[#25221E]">Saved Sessions</h2>
+              ${savedSessions.length === 0 ? `<p class="text-xs text-[#8B847A]">No saved brainstorm sessions for ${escapeHtml(brand.shortName)} yet.</p>` : `
+                <div class="space-y-2">
+                  ${savedSessions.map((s) => `
+                    <div class="glass-inset p-3 flex items-start justify-between gap-2">
+                      <button data-bs-load="${s.id}" class="text-left min-w-0 flex-1">
+                        <p class="text-xs font-medium text-[#25221E] line-clamp-2">${escapeHtml(s.title || s.brainDump || 'Untitled Session')}</p>
+                        <p class="text-[11px] text-[#8B847A] mt-0.5">${formatDateShort(s.updatedAt)}</p>
+                      </button>
+                      <button data-bs-del="${s.id}" class="btn-danger-ghost p-1">${iconSvg('trash', 'w-3.5 h-3.5')}</button>
+                    </div>
+                  `).join('')}
+                </div>
+              `}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPovGeneratorView() {
+      const brand = getActiveBrand();
+      const pov = state.pov;
+      const pillars = brand.contentPillars || [];
+
+      return `
+        <div class="space-y-6 animate-fade">
+          <div>
+            <p class="text-xs uppercase tracking-[0.14em] text-[#8B847A]">POV Generator & Threads Writer • ${escapeHtml(brand.shortName)}</p>
+            <h1 class="font-editorial text-3xl md:text-4xl text-[#25221E]">Sharpen Your Point of View</h1>
+          </div>
+
+          <div class="glass-panel p-6 space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="md:col-span-2">
+                <label class="block text-xs font-medium text-[#5E5951] mb-1">Topic or Observation</label>
+                <input id="pov-subject" class="studio-input" placeholder="e.g. Why beginners quit digital products after week 2..." value="${escapeHtml(pov.subject)}" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-[#5E5951] mb-1">Content Pillar</label>
+                <select id="pov-pillar" class="studio-select">
+                  <option value="">Auto-select best pillar</option>
+                  ${pillars.map((p) => `<option value="${escapeHtml(p.title)}" ${pov.pillar === p.title ? 'selected' : ''}>${escapeHtml(p.title)}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <input id="pov-goal" class="studio-input max-w-md" placeholder="Editorial goal (e.g. Build trust, Challenge myth)" value="${escapeHtml(pov.goal)}" />
+              <button id="pov-generate-btn" class="btn-accent" ${pov.loading ? 'disabled' : ''}>
+                ${pov.loading ? '<span class="spinner"></span>' : iconSvg('pov', 'w-4 h-4')}
+                Generate POV Concepts
+              </button>
+            </div>
+          </div>
+
+          ${pov.concepts.length ? `
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              ${pov.concepts.map((c, idx) => `
+                <div class="glass-panel p-5 flex flex-col justify-between gap-4">
+                  <div class="space-y-2">
+                    <span class="pill-tag">${escapeHtml(c.pillar || pov.pillar || 'POV')}</span>
+                    <h3 class="font-editorial text-2xl text-[#25221E]">${escapeHtml(c.title)}</h3>
+                    <p class="text-xs text-[#25221E] font-medium">Central Argument: ${escapeHtml(c.argument)}</p>
+                    <p class="text-xs text-[#5E5951]">${escapeHtml(c.nuance || '')}</p>
+                  </div>
+                  <div class="flex flex-wrap gap-2 pt-3 border-t border-black/5">
+                    <button data-pov-save-idea="${idx}" class="btn-secondary text-xs py-1.5 px-2.5">Save Idea</button>
+                    <button data-pov-writer="${idx}" class="btn-primary text-xs py-1.5 px-2.5">Threads Writer</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          ${pov.writerOpen && pov.writerSource ? `
+            <div class="glass-panel-strong p-6 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-black/5 pb-3">
+                <div>
+                  <p class="text-xs uppercase tracking-wider text-[#84769E] font-semibold">Threads Writer (A/B/C Variations)</p>
+                  <h2 class="font-editorial text-2xl text-[#25221E]">${escapeHtml(pov.writerSource.title)}</h2>
+                </div>
+                <div class="flex items-center gap-2">
+                  <select id="writer-format" class="studio-select w-auto text-xs">
+                    ${CONTENT_FORMATS.map((f) => `<option value="${f}" ${pov.writerFormat === f ? 'selected' : ''}>${f}</option>`).join('')}
+                  </select>
+                  <button id="writer-generate-btn" class="btn-accent text-xs" ${pov.writerLoading ? 'disabled' : ''}>
+                    ${pov.writerLoading ? '<span class="spinner"></span>' : iconSvg('feather', 'w-3.5 h-3.5')}
+                    Generate 3 Variations
+                  </button>
+                  <button id="writer-close-btn" class="btn-secondary text-xs">Close</button>
+                </div>
+              </div>
+
+              ${pov.writerVariations.length ? `
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  ${pov.writerVariations.map((v, idx) => `
+                    <div class="glass-inset p-4 flex flex-col justify-between gap-3">
+                      <div class="space-y-2 text-xs">
+                        <span class="pill-tag">Variation ${String.fromCharCode(65 + idx)} • ${escapeHtml(v.label || '')}</span>
+                        <div><strong class="text-[#25221E]">Hook:</strong> <p class="mt-0.5 text-[#25221E]">${escapeHtml(v.hook)}</p></div>
+                        <div><strong class="text-[#25221E]">Body:</strong> <p class="mt-0.5 text-[#5E5951] whitespace-pre-wrap">${escapeHtml(v.body)}</p></div>
+                        <div><strong class="text-[#25221E]">CTA:</strong> <p class="mt-0.5 text-[#84769E]">${escapeHtml(v.suggestedCta || '')}</p></div>
+                      </div>
+                      <button data-save-variation="${idx}" class="btn-primary text-xs w-full">Save as Draft & Open Editor</button>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : `<p class="text-xs text-[#8B847A]">Click "Generate 3 Variations" to draft A/B/C Threads posts in ${escapeHtml(brand.name)}'s authentic voice.</p>`}
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function renderContentLibraryView() {
+      if (state.library.editorOpen) return renderContentEditorView();
+
+      const brand = getActiveBrand();
+      const lib = state.library;
+      const drafts = getBrandItems(state.contentDrafts).filter((d) => {
+        const q = lib.search.trim().toLowerCase();
+        const matchQ = !q || `${d.title} ${d.hook} ${d.body} ${d.contentPillar}`.toLowerCase().includes(q);
+        const matchStatus = lib.statusFilter === 'all' || d.status === lib.statusFilter;
+        const matchPlat = lib.platformFilter === 'all' || d.platform === lib.platformFilter;
+        return matchQ && matchStatus && matchPlat;
+      });
+      const ideas = getBrandItems(state.contentIdeas);
+
+      return `
+        <div class="space-y-6 animate-fade">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <p class="text-xs uppercase tracking-[0.14em] text-[#8B847A]">Content Library • ${escapeHtml(brand.shortName)}</p>
+              <h1 class="font-editorial text-3xl md:text-4xl text-[#25221E]">Drafts & Saved Ideas</h1>
+            </div>
+            <div class="flex gap-2">
+              <button data-lib-subtab="drafts" class="${lib.subTab === 'drafts' ? 'btn-primary' : 'btn-secondary'} text-xs">Drafts (${getBrandItems(state.contentDrafts).length})</button>
+              <button data-lib-subtab="ideas" class="${lib.subTab === 'ideas' ? 'btn-primary' : 'btn-secondary'} text-xs">Saved Ideas (${ideas.length})</button>
+              <button id="lib-new-draft" class="btn-accent text-xs">${iconSvg('plus', 'w-3.5 h-3.5')} New Draft</button>
+            </div>
+          </div>
+
+          ${lib.subTab === 'drafts' ? `
+            <div class="glass-panel p-4 flex flex-wrap items-center gap-3">
+              <div class="relative flex-1 min-w-[200px]">
+                <input id="lib-search" class="studio-input pl-9" placeholder="Search drafts, hooks, pillars..." value="${escapeHtml(lib.search)}" />
+                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-[#8B847A]">${iconSvg('search', 'w-4 h-4')}</span>
+              </div>
+              <select id="lib-status-filter" class="studio-select w-auto text-xs">
+                <option value="all">All Statuses</option>
+                ${CONTENT_STATUSES.map((s) => `<option value="${s.id}" ${lib.statusFilter === s.id ? 'selected' : ''}>${s.label}</option>`).join('')}
+              </select>
+              <select id="lib-platform-filter" class="studio-select w-auto text-xs">
+                <option value="all">All Platforms</option>
+                ${CONTENT_PLATFORMS.map((p) => `<option value="${p}" ${lib.platformFilter === p ? 'selected' : ''}>${p}</option>`).join('')}
+              </select>
+              <div class="flex gap-1">
+                <button data-lib-view="grid" class="btn-secondary p-2 ${lib.viewMode === 'grid' ? 'ring-1 ring-[#25221E]' : ''}">${iconSvg('grid', 'w-4 h-4')}</button>
+                <button data-lib-view="list" class="btn-secondary p-2 ${lib.viewMode === 'list' ? 'ring-1 ring-[#25221E]' : ''}">${iconSvg('list', 'w-4 h-4')}</button>
+              </div>
+            </div>
+
+            ${drafts.length === 0 ? `
+              <div class="glass-panel p-10 text-center space-y-2">
+                <p class="font-editorial text-2xl text-[#25221E]">No drafts found</p>
+                <p class="text-xs text-[#8B847A]">Create a new draft or adjust your filters.</p>
+              </div>
+            ` : `
+              <div class="${lib.viewMode === 'grid' ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4' : 'space-y-3'}">
+                ${drafts.map((d) => `
+                  <div class="glass-panel p-5 flex flex-col justify-between gap-3">
+                    <div class="space-y-2">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="pill-tag capitalize">${escapeHtml(d.status || 'draft')}</span>
+                        <span class="text-[11px] text-[#8B847A]">${escapeHtml(d.platform || 'Threads')} • ${formatDateShort(d.updatedAt)}</span>
+                      </div>
+                      <h3 class="text-sm font-semibold text-[#25221E]">${escapeHtml(d.title || 'Untitled Draft')}</h3>
+                      ${d.hook ? `<p class="text-xs text-[#25221E] line-clamp-2">"${escapeHtml(d.hook)}"</p>` : ''}
+                      <p class="text-xs text-[#5E5951] line-clamp-3">${escapeHtml(d.body || '')}</p>
+                    </div>
+                    <div class="flex items-center justify-between pt-3 border-t border-black/5">
+                      <button data-open-draft="${d.id}" class="btn-primary text-xs py-1.5 px-3">${iconSvg('edit', 'w-3.5 h-3.5')} Edit</button>
+                      <div class="flex gap-1">
+                        <button data-dup-draft="${d.id}" class="btn-secondary p-1.5" title="Duplicate">${iconSvg('duplicate', 'w-3.5 h-3.5')}</button>
+                        <button data-del-draft="${d.id}" class="btn-danger-ghost p-1.5" title="Delete">${iconSvg('trash', 'w-3.5 h-3.5')}</button>
+                      </div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            `}
+          ` : `
+            ${ideas.length === 0 ? `
+              <div class="glass-panel p-10 text-center text-sm text-[#8B847A]">No saved ideas yet. Save ideas from Brainstorm Studio or POV Generator.</div>
+            ` : `
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                ${ideas.map((idea) => `
+                  <div class="glass-panel p-5 flex flex-col justify-between gap-3">
+                    <div class="space-y-1.5">
+                      <span class="pill-tag">${escapeHtml(idea.contentPillar || 'Idea')}</span>
+                      <h3 class="text-sm font-semibold text-[#25221E]">${escapeHtml(idea.title || 'Untitled Idea')}</h3>
+                      <p class="text-xs text-[#5E5951]">${escapeHtml(idea.angle || idea.summary || '')}</p>
+                    </div>
+                    <div class="flex items-center justify-between pt-3 border-t border-black/5">
+                      <button data-promote-idea="${idea.id}" class="btn-accent text-xs py-1.5 px-3">Turn into Draft</button>
+                      <button data-del-idea="${idea.id}" class="btn-danger-ghost p-1.5">${iconSvg('trash', 'w-3.5 h-3.5')}</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            `}
+          `}
+        </div>
+      `;
+    }
+
+    function renderContentEditorView() {
+      const brand = getActiveBrand();
+      const lib = state.library;
+      const f = lib.editorForm;
+      const versions = getBrandItems(state.contentVersions).filter((v) => v.draftId === lib.editorDraftId);
+
+      return `
+        <div class="space-y-5 animate-fade">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <button id="editor-back" class="btn-secondary text-xs">${iconSvg('chevronLeft', 'w-4 h-4')} Library</button>
+              <div>
+                <p class="text-xs text-[#8B847A]">${escapeHtml(brand.shortName)} Content Editor</p>
+                <h1 class="font-editorial text-2xl md:text-3xl text-[#25221E]">${lib.editorDraftId ? 'Edit Draft' : 'New Content Draft'}</h1>
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <button id="editor-save" class="btn-primary">${iconSvg('check', 'w-4 h-4')} Save Draft</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <div class="lg:col-span-2 glass-panel p-6 space-y-4">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-medium text-[#5E5951] mb-1">Draft Title</label>
+                  <input id="ed-title" class="studio-input" placeholder="Internal title..." value="${escapeHtml(f.title)}" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-[#5E5951] mb-1">Status</label>
+                  <select id="ed-status" class="studio-select">
+                    ${CONTENT_STATUSES.map((s) => `<option value="${s.id}" ${f.status === s.id ? 'selected' : ''}>${s.label}</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-[#5E5951] mb-1">Platform</label>
+                  <select id="ed-platform" class="studio-select">
+                    ${CONTENT_PLATFORMS.map((p) => `<option value="${p}" ${f.platform === p ? 'selected' : ''}>${p}</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-[#5E5951] mb-1">Format</label>
+                  <select id="ed-format" class="studio-select">
+                    ${CONTENT_FORMATS.map((fmt) => `<option value="${fmt}" ${f.format === fmt ? 'selected' : ''}>${fmt}</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-[#5E5951] mb-1">Content Pillar</label>
+                  <select id="ed-pillar" class="studio-select">
+                    <option value="">Select pillar...</option>
+                    ${(brand.contentPillars || []).map((p) => `<option value="${escapeHtml(p.title)}" ${f.contentPillar === p.title ? 'selected' : ''}>${escapeHtml(p.title)}</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-[#5E5951] mb-1">POV / Core Angle</label>
+                  <input id="ed-angle" class="studio-input" placeholder="Main argument..." value="${escapeHtml(f.povAngle)}" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-medium text-[#5E5951] mb-1">Hook</label>
+                <textarea id="ed-hook" rows="2" class="studio-textarea" placeholder="Opening line that stops the scroll...">${escapeHtml(f.hook)}</textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-[#5E5951] mb-1">Body Copy</label>
+                <textarea id="ed-body" rows="8" class="studio-textarea" placeholder="Write your post naturally in ${escapeHtml(brand.name)}'s voice...">${escapeHtml(f.body)}</textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-[#5E5951] mb-1">Call to Action (CTA)</label>
+                <input id="ed-cta" class="studio-input" placeholder="Soft question or reflection..." value="${escapeHtml(f.cta)}" />
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-medium text-[#5E5951] mb-1">Tags (comma separated)</label>
+                  <input id="ed-tags" class="studio-input" value="${escapeHtml(f.tags)}" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-[#5E5951] mb-1">Editorial Notes</label>
+                  <input id="ed-notes" class="studio-input" value="${escapeHtml(f.notes)}" />
+                </div>
+              </div>
+            </div>
+
+            <div class="glass-panel p-5 space-y-4 h-fit">
+              <div class="flex gap-2">
+                <button data-ed-tab="ai" class="${lib.editorTab !== 'versions' ? 'btn-primary' : 'btn-secondary'} text-xs flex-1">AI Assist</button>
+                <button data-ed-tab="versions" class="${lib.editorTab === 'versions' ? 'btn-primary' : 'btn-secondary'} text-xs flex-1">Versions (${versions.length})</button>
+              </div>
+
+              ${lib.editorTab !== 'versions' ? `
+                <div class="space-y-2">
+                  <p class="text-xs text-[#8B847A]">AI suggestions require your explicit approval and never overwrite your edits automatically.</p>
+                  <div class="grid grid-cols-1 gap-2">
+                    ${[
+                      { id: 'hook', label: 'Strengthen Hook (3 Options)' },
+                      { id: 'natural', label: 'Make More Natural & Human' },
+                      { id: 'shorten', label: 'Tighten for Threads' },
+                      { id: 'critique', label: 'Run Content Critic Review' }
+                    ].map((act) => `
+                      <button data-ed-ai="${act.id}" class="btn-secondary text-xs justify-start" ${lib.aiLoading ? 'disabled' : ''}>
+                        ${lib.aiLoading ? '<span class="spinner"></span>' : iconSvg('director', 'w-3.5 h-3.5 text-[#84769E]')}
+                        ${act.label}
+                      </button>
+                    `).join('')}
+                  </div>
+                  ${lib.aiSuggestion ? `
+                    <div class="glass-inset p-3.5 space-y-2.5 mt-3">
+                      <p class="text-[11px] font-semibold uppercase tracking-wider text-[#84769E]">AI Suggestion</p>
+                      <div class="text-xs text-[#25221E] whitespace-pre-wrap max-h-64 overflow-y-auto">${escapeHtml(lib.aiSuggestion)}</div>
+                      <div class="flex gap-2">
+                        <button id="ed-apply-ai" class="btn-accent text-xs py-1 px-2.5">Append to Body</button>
+                        <button id="ed-dismiss-ai" class="btn-secondary text-xs py-1 px-2.5">Dismiss</button>
+                      </div>
+                    </div>
+                  ` : ''}
+                </div>
+              ` : `
+                <div class="space-y-2.5">
+                  ${versions.length === 0 ? `<p class="text-xs text-[#8B847A]">Version snapshots are created automatically whenever you save updates to an existing draft.</p>` : versions.map((v) => `
+                    <div class="glass-inset p-3 space-y-1.5">
+                      <div class="flex items-center justify-between">
+                        <span class="text-xs font-medium text-[#25221E]">${formatDateShort(v.createdAt)}</span>
+                        <button data-restore-version="${v.id}" class="btn-secondary text-[11px] py-1 px-2">Restore</button>
+                      </div>
+                      <p class="text-xs text-[#5E5951] line-clamp-2">${escapeHtml(v.hook || v.body || '')}</p>
+                    </div>
+                  `).join('')}
+                </div>
+              `}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderContentPlannerView() {
+      const brand = getActiveBrand();
+      const pl = state.planner;
+      const slots = getBrandItems(state.contentCalendar);
+      const drafts = getBrandItems(state.contentDrafts);
+
+      const anchor = new Date(pl.anchorDate + 'T00:00:00');
+      const dayOfWeek = anchor.getDay();
+      const weekStart = new Date(anchor);
+      weekStart.setDate(anchor.getDate() - ((dayOfWeek + 6) % 7));
+
+      const weekDays = Array.from({ length: 7 }, (_, i) => {
+        const d = new Date(weekStart);
+        d.setDate(weekStart.getDate() + i);
+        const iso = d.toISOString().slice(0, 10);
+        return {
+          iso,
+          label: d.toLocaleDateString('en-MY', { weekday: 'short', day: 'numeric', month: 'short' }),
+          items: slots.filter((s) => s.scheduledDate === iso)
+        };
+      });
+
+      return `
+        <div class="space-y-6 animate-fade">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <p class="text-xs uppercase tracking-[0.14em] text-[#8B847A]">Content Planner • ${escapeHtml(brand.shortName)}</p>
+              <h1 class="font-editorial text-3xl md:text-4xl text-[#25221E]">Editorial Schedule</h1>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="pl-prev" class="btn-secondary p-2">${iconSvg('chevronLeft', 'w-4 h-4')}</button>
+              <button id="pl-today" class="btn-secondary text-xs">This Week</button>
+              <button id="pl-next" class="btn-secondary p-2">${iconSvg('chevronRight', 'w-4 h-4')}</button>
+              <button id="pl-add-slot" class="btn-primary text-xs">${iconSvg('plus', 'w-3.5 h-3.5')} Schedule Slot</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-7 gap-3">
+            ${weekDays.map((day) => `
+              <div class="glass-panel p-3.5 min-h-[190px] flex flex-col gap-2.5">
+                <div class="flex items-center justify-between border-b border-black/5 pb-2">
+                  <span class="text-xs font-semibold text-[#25221E]">${escapeHtml(day.label)}</span>
+                  <button data-pl-quick-add="${day.iso}" class="text-[#8B847A] hover:text-[#25221E]">${iconSvg('plus', 'w-3.5 h-3.5')}</button>
+                </div>
+                <div class="space-y-2 flex-1">
+                  ${day.items.length === 0 ? `<p class="text-[11px] text-[#8B847A]">Open</p>` : day.items.map((s) => `
+                    <div class="glass-inset p-2.5 space-y-1.5">
+                      <p class="text-xs font-medium text-[#25221E] leading-snug">${escapeHtml(s.title)}</p>
+                      <p class="text-[10px] text-[#8B847A]">${escapeHtml(s.scheduledTime || '')} • ${escapeHtml(s.platform || 'Threads')}</p>
+                      <div class="flex flex-wrap gap-1 pt-1">
+                        ${s.status !== 'published' ? `<button data-pl-publish="${s.id}" class="text-[10px] font-medium text-emerald-800 bg-emerald-50 px-1.5 py-0.5 rounded">Log Publish</button>` : `<span class="text-[10px] text-emerald-700 font-medium">Published</span>`}
+                        <button data-pl-del="${s.id}" class="text-[10px] text-rose-700 px-1">Delete</button>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          ${pl.slotModalOpen ? `
+            <div class="fixed inset-0 z-50 bg-black/30 backdrop-blur-sm flex items-center justify-center p-4">
+              <div class="glass-panel-strong max-w-md w-full p-6 space-y-4 animate-fade">
+                <h2 class="font-editorial text-2xl text-[#25221E]">Schedule Content Slot</h2>
+                <div class="space-y-3">
+                  <div>
+                    <label class="block text-xs text-[#5E5951] mb-1">Link Existing Draft (Optional)</label>
+                    <select id="slot-draft" class="studio-select">
+                      <option value="">— Custom Slot —</option>
+                      ${drafts.map((d) => `<option value="${d.id}" ${pl.slotForm.draftId === d.id ? 'selected' : ''}>${escapeHtml(d.title || 'Untitled Draft')}</option>`).join('')}
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs text-[#5E5951] mb-1">Slot Title</label>
+                    <input id="slot-title" class="studio-input" value="${escapeHtml(pl.slotForm.title)}" placeholder="Post title or topic..." />
+                  </div>
+                  <div class="grid grid-cols-2 gap-3">
+                    <div>
+                      <label class="block text-xs text-[#5E5951] mb-1">Date</label>
+                      <input id="slot-date" type="date" class="studio-input" value="${escapeHtml(pl.slotForm.scheduledDate)}" />
+                    </div>
+                    <div>
+                      <label class="block text-xs text-[#5E5951] mb-1">Time</label>
+                      <input id="slot-time" type="time" class="studio-input" value="${escapeHtml(pl.slotForm.scheduledTime)}" />
+                    </div>
+                  </div>
+                  <div>
+                    <label class="block text-xs text-[#5E5951] mb-1">Platform</label>
+                    <select id="slot-platform" class="studio-select">
+                      ${CONTENT_PLATFORMS.map((p) => `<option value="${p}" ${pl.slotForm.platform === p ? 'selected' : ''}>${p}</option>`).join('')}
+                    </select>
+                  </div>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                  <button id="slot-cancel" class="btn-secondary">Cancel</button>
+                  <button id="slot-save" class="btn-primary">Save Slot</button>
+                </div>
+              </div>
+            </div>
+          ` : ''}
+
+          ${pl.publishModalOpen ? `
+            <div class="fixed inset-0 z-50 bg-black/30 backdrop-blur-sm flex items-center justify-center p-4">
+              <div class="glass-panel-strong max-w-md w-full p-6 space-y-4 animate-fade">
+                <h2 class="font-editorial text-2xl text-[#25221E]">Record Manual Publish</h2>
+                <p class="text-xs text-[#5E5951]">Elleio never auto-publishes. Log your live post here so you can track real performance in Analytics.</p>
+                <div class="space-y-3">
+                  <div>
+                    <label class="block text-xs text-[#5E5951] mb-1">Post Title</label>
+                    <input id="pub-title" class="studio-input" value="${escapeHtml(pl.publishForm.title)}" />
+                  </div>
+                  <div class="grid grid-cols-2 gap-3">
+                    <div>
+                      <label class="block text-xs text-[#5E5951] mb-1">Published Date</label>
+                      <input id="pub-date" type="date" class="studio-input" value="${escapeHtml(pl.publishForm.publishedAt)}" />
+                    </div>
+                    <div>
+                      <label class="block text-xs text-[#5E5951] mb-1">Platform</label>
+                      <select id="pub-platform" class="studio-select">
+                        ${CONTENT_PLATFORMS.map((p) => `<option value="${p}" ${pl.publishForm.platform === p ? 'selected' : ''}>${p}</option>`).join('')}
+                      </select>
+                    </div>
+                  </div>
+                  <div>
+                    <label class="block text-xs text-[#5E5951] mb-1">Post URL (Optional)</label>
+                    <input id="pub-url" type="url" class="studio-input" placeholder="https://www.threads.net/..." value="${escapeHtml(pl.publishForm.postUrl)}" />
+                  </div>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                  <button id="pub-cancel" class="btn-secondary">Cancel</button>
+                  <button id="pub-save" class="btn-primary">Save Publish Record</button>
+                </div>
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function computeBrandAnalytics(brandId = state.activeBrandId) {
+      const posts = getBrandItems(state.publishedPosts, brandId);
+      const records = getBrandItems(state.performanceRecords, brandId);
+
+      const latestByPost = {};
+      records.forEach((r) => {
+        if (!latestByPost[r.publishedPostId] || toTimestampMs(r.createdAt) > toTimestampMs(latestByPost[r.publishedPostId].createdAt)) {
+          latestByPost[r.publishedPostId] = r;
+        }
+      });
+
+      const sumMetric = (field) => {
+        let hasAny = false;
+        let total = 0;
+        Object.values(latestByPost).forEach((r) => {
+          if (r[field] !== null && r[field] !== undefined && r[field] !== '') {
+            hasAny = true;
+            total += Number(r[field]) || 0;
+          }
+        });
+        return hasAny ? total : null;
+      };
+
+      return {
+        postCount: posts.length,
+        snapshotCount: records.length,
+        latestByPost,
+        posts,
+        totals: {
+          views: sumMetric('views'),
+          likes: sumMetric('likes'),
+          replies: sumMetric('replies'),
+          reposts: sumMetric('reposts'),
+          linkClicks: sumMetric('linkClicks'),
+          conversions: sumMetric('conversions')
+        }
+      };
+    }
+
+    function renderAnalyticsView() {
+      const brand = getActiveBrand();
+      const an = state.analytics;
+      const stats = computeBrandAnalytics();
+
+      const fmt = (v) => (v === null ? '—' : v.toLocaleString());
+
+      return `
+        <div class="space-y-6 animate-fade">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <p class="text-xs uppercase tracking-[0.14em] text-[#8B847A]">Analytics • ${escapeHtml(brand.shortName)}</p>
+              <h1 class="font-editorial text-3xl md:text-4xl text-[#25221E]">Performance & Evidence</h1>
+            </div>
+            <button id="an-manual-publish" class="btn-primary text-xs">${iconSvg('plus', 'w-3.5 h-3.5')} Log Published Post</button>
+          </div>
+
+          <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+            ${[
+              { label: 'Published', val: stats.postCount },
+              { label: 'Views', val: fmt(stats.totals.views) },
+              { label: 'Likes', val: fmt(stats.totals.likes) },
+              { label: 'Replies', val: fmt(stats.totals.replies) },
+              { label: 'Link Clicks', val: fmt(stats.totals.linkClicks) },
+              { label: 'Conversions', val: fmt(stats.totals.conversions) }
+            ].map((k) => `
+              <div class="glass-panel p-4">
+                <p class="text-[11px] text-[#8B847A]">${k.label}</p>
+                <p class="font-editorial text-3xl text-[#25221E] mt-1">${k.val}</p>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="glass-panel p-6 space-y-4">
+            <h2 class="font-editorial text-2xl text-[#25221E]">Published Posts & Snapshots</h2>
+            ${stats.posts.length === 0 ? `
+              <div class="glass-inset p-6 text-center text-sm text-[#8B847A]">No published posts logged for ${escapeHtml(brand.name)} yet. Log a post from Content Planner or click "Log Published Post".</div>
+            ` : `
+              <div class="space-y-2.5">
+                ${stats.posts.map((p) => {
+                  const snap = stats.latestByPost[p.id];
+                  return `
+                    <div class="glass-inset p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+                      <div class="space-y-1">
+                        <p class="text-sm font-medium text-[#25221E]">${escapeHtml(p.title || 'Published Post')}</p>
+                        <p class="text-xs text-[#8B847A]">${escapeHtml(p.platform || 'Threads')} • Published ${escapeHtml(p.publishedAt || formatDateShort(p.createdAt))}</p>
+                        <p class="text-xs text-[#5E5951]">
+                          ${snap ? `Views: ${fmt(snap.views)} • Likes: ${fmt(snap.likes)} • Replies: ${fmt(snap.replies)} • Clicks: ${fmt(snap.linkClicks)}` : 'No performance snapshot recorded yet.'}
+                        </p>
+                      </div>
+                      <button data-add-snapshot="${p.id}" class="btn-secondary text-xs shrink-0">+ Add Snapshot</button>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            `}
+          </div>
+
+          <div class="glass-panel p-6 space-y-3">
+            <h2 class="font-editorial text-2xl text-[#25221E]">AI Performance Analyst</h2>
+            <p class="text-xs text-[#5E5951]">Analyses only your real stored Firestore records for ${escapeHtml(brand.name)}. Never fabricates metrics.</p>
+            <div class="flex gap-2">
+              <input id="an-question" class="studio-input" placeholder="e.g. What patterns stand out from my recorded posts so far?" value="${escapeHtml(an.analystQuestion)}" />
+              <button id="an-ask-btn" class="btn-accent shrink-0" ${an.analystLoading ? 'disabled' : ''}>
+                ${an.analystLoading ? '<span class="spinner"></span>' : 'Analyse'}
+              </button>
+            </div>
+            ${an.analystResponse ? `<div class="glass-inset p-4 text-xs text-[#25221E] whitespace-pre-wrap leading-relaxed">${escapeHtml(an.analystResponse)}</div>` : ''}
+          </div>
+
+          ${an.snapshotModalOpen ? `
+            <div class="fixed inset-0 z-50 bg-black/30 backdrop-blur-sm flex items-center justify-center p-4">
+              <div class="glass-panel-strong max-w-md w-full p-6 space-y-4 animate-fade">
+                <h2 class="font-editorial text-2xl text-[#25221E]">Add Performance Snapshot</h2>
+                <p class="text-xs text-[#5E5951]">Leave unavailable fields blank so they stay distinct from zero.</p>
+                <div class="grid grid-cols-2 gap-3">
+                  ${[
+                    ['views', 'Views'], ['likes', 'Likes'], ['replies', 'Replies'],
+                    ['reposts', 'Reposts'], ['linkClicks', 'Link Clicks'], ['conversions', 'Sales / Conversions']
+                  ].map(([k, lbl]) => `
+                    <div>
+                      <label class="block text-xs text-[#5E5951] mb-1">${lbl}</label>
+                      <input id="snap-${k}" type="number" min="0" class="studio-input" value="${escapeHtml(an.snapshotForm[k])}" />
+                    </div>
+                  `).join('')}
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                  <button id="snap-cancel" class="btn-secondary">Cancel</button>
+                  <button id="snap-save" class="btn-primary">Save Snapshot</button>
+                </div>
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function renderBrandDnaView() {
+      const brand = getActiveBrand();
+      if (!state.dnaForm) syncDnaFormFromBrand();
+      const f = state.dnaForm;
+
+      return `
+        <div class="space-y-6 animate-fade">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <p class="text-xs uppercase tracking-[0.14em] text-[#8B847A]">Brand DNA & Settings</p>
+              <h1 class="font-editorial text-3xl md:text-4xl text-[#25221E]">${escapeHtml(brand.name)}</h1>
+            </div>
+            <div class="flex gap-2">
+              <button data-dna-tab="profile" class="${state.dnaTab === 'profile' ? 'btn-primary' : 'btn-secondary'} text-xs">Brand DNA</button>
+              <button data-dna-tab="firebase" class="${state.dnaTab === 'firebase' ? 'btn-primary' : 'btn-secondary'} text-xs">Firebase Rules</button>
+            </div>
+          </div>
+
+          ${state.dnaTab === 'profile' ? `
+            <div class="glass-panel p-6 space-y-5">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-medium text-[#5E5951] mb-1">Brand Name</label>
+                  <input id="dna-name" class="studio-input" value="${escapeHtml(f.name)}" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-[#5E5951] mb-1">Language & Tone</label>
+                  <input id="dna-language" class="studio-input" value="${escapeHtml(f.language)}" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-[#5E5951] mb-1">Brand Identity</label>
+                <textarea id="dna-identity" rows="2" class="studio-textarea">${escapeHtml(f.identity)}</textarea>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-medium text-[#5E5951] mb-1">Target Audience (one per line)</label>
+                  <textarea id="dna-audience" rows="4" class="studio-textarea">${escapeHtml(f.audienceText)}</textarea>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-[#5E5951] mb-1">Writing Preferences & Guardrails (one per line)</label>
+                  <textarea id="dna-prefs" rows="4" class="studio-textarea">${escapeHtml(f.writingPreferencesText)}</textarea>
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-[#5E5951] mb-1">Voice Traits (comma separated)</label>
+                <input id="dna-voice" class="studio-input" value="${escapeHtml(f.voiceText)}" />
+              </div>
+
+              <div class="space-y-2.5 pt-2 border-t border-black/5">
+                <div class="flex items-center justify-between">
+                  <h3 class="text-sm font-semibold text-[#25221E]">Content Pillars (${f.contentPillars.length})</h3>
+                  <button id="dna-add-pillar" class="btn-secondary text-xs">+ Add Pillar</button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                  ${f.contentPillars.map((p, idx) => `
+                    <div class="glass-inset p-3 space-y-1.5">
+                      <div class="flex items-center justify-between gap-2">
+                        <input data-pillar-title="${idx}" class="studio-input text-xs py-1" value="${escapeHtml(p.title)}" placeholder="Pillar title" />
+                        <button data-del-pillar="${idx}" class="btn-danger-ghost p-1">${iconSvg('trash', 'w-3.5 h-3.5')}</button>
+                      </div>
+                      <input data-pillar-desc="${idx}" class="studio-input text-xs py-1" value="${escapeHtml(p.description || '')}" placeholder="Short description" />
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="space-y-2.5 pt-2 border-t border-black/5">
+                <div class="flex items-center justify-between">
+                  <h3 class="text-sm font-semibold text-[#25221E]">Products & Offers (${f.products.length})</h3>
+                  <button id="dna-add-product" class="btn-secondary text-xs">+ Add Product</button>
+                </div>
+                <div class="space-y-2">
+                  ${f.products.map((prod, idx) => `
+                    <div class="glass-inset p-3 grid grid-cols-1 md:grid-cols-12 gap-2 items-center">
+                      <input data-prod-name="${idx}" class="studio-input text-xs py-1 md:col-span-3" value="${escapeHtml(prod.name)}" placeholder="Product name" />
+                      <input data-prod-age="${idx}" class="studio-input text-xs py-1 md:col-span-3" value="${escapeHtml(prod.targetAge || '')}" placeholder="Target audience / age" />
+                      <input data-prod-desc="${idx}" class="studio-input text-xs py-1 md:col-span-5" value="${escapeHtml(prod.description || '')}" placeholder="Description" />
+                      <button data-del-prod="${idx}" class="btn-danger-ghost p-1 md:col-span-1 justify-self-end">${iconSvg('trash', 'w-3.5 h-3.5')}</button>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="flex justify-end gap-2 pt-3 border-t border-black/5">
+                <button id="dna-discard" class="btn-secondary">Discard</button>
+                <button id="dna-save" class="btn-primary">${iconSvg('check', 'w-4 h-4')} Save Brand DNA</button>
+              </div>
+            </div>
+          ` : `
+            <div class="glass-panel p-6 space-y-4">
+              <div class="flex items-center justify-between">
+                <h2 class="font-editorial text-2xl text-[#25221E]">Firestore Security Rules (No-Login Private Mode)</h2>
+                <button id="copy-rules-btn" class="btn-secondary text-xs">${iconSvg('copy', 'w-3.5 h-3.5')} Copy Rules</button>
+              </div>
+              <div class="code-block">${escapeHtml(FIRESTORE_RULES_TEMPLATE)}</div>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function renderActiveModuleContent() {
+      switch (state.activeModule) {
+        case 'dashboard': return renderDashboardView();
+        case 'ai-director': return renderAiDirectorView();
+        case 'brainstorm': return renderBrainstormView();
+        case 'pov-generator': return renderPovGeneratorView();
+        case 'content-library': return renderContentLibraryView();
+        case 'planner': return renderContentPlannerView();
+        case 'analytics': return renderAnalyticsView();
+        case 'brand-dna': return renderBrandDnaView();
+        default: return renderDashboardView();
+      }
+    }
+
+    function renderAuthenticatedShell() {
+      const activeBrand = getActiveBrand();
+
+      return `
+        <div class="min-h-screen flex flex-col lg:flex-row">
+          <aside class="w-72 shrink-0 hidden lg:block border-r border-black/5 p-5">
+            <div class="sticky top-5 space-y-6">
+              <div class="px-2">
+                <p class="font-editorial text-3xl text-[#25221E] leading-none">Elleio</p>
+                <p class="text-[11px] uppercase tracking-[0.16em] text-[#8B847A] mt-1">Content Studio</p>
+              </div>
+
+              <div class="glass-inset p-2 space-y-1">
+                <p class="text-[10px] uppercase tracking-[0.14em] text-[#8B847A] px-2 pt-1">Brand Workspace</p>
+                ${Object.keys(INITIAL_BRAND_SEEDS).map((bid) => {
+                  const b = state.brands[bid] || INITIAL_BRAND_SEEDS[bid];
+                  const active = state.activeBrandId === bid;
+                  return `
+                    <button data-switch-brand="${bid}" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-left text-xs transition ${active ? 'bg-white shadow-sm font-semibold text-[#25221E]' : 'text-[#5E5951] hover:bg-white/60'}">
+                      <span class="w-2 h-2 rounded-full ${bid === BRAND_IDS.KK ? 'bg-[#657F98]' : 'bg-[#84769E]'}"></span>
+                      <span class="truncate">${escapeHtml(b.shortName || b.name)}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              <nav class="space-y-1">
+                ${NAV_ITEMS.map((item) => `
+                  <button data-nav="${item.id}" class="nav-item ${state.activeModule === item.id ? 'active' : ''}">
+                    ${iconSvg(item.icon, 'w-4 h-4 shrink-0')}
+                    <span>${escapeHtml(item.label)}</span>
+                  </button>
+                `).join('')}
+              </nav>
+
+              <div class="pt-4 border-t border-black/5 px-2">
+                <p class="text-xs font-medium text-[#25221E] truncate">${escapeHtml(state.user?.email || 'Ellea Ellena')}</p>
+                <p class="text-[11px] text-[#8B847A]">Private Studio Mode</p>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Mobile Top Bar -->
+          <header class="lg:hidden sticky top-0 z-30 bg-[#F4EFE6]/90 backdrop-blur-md border-b border-black/5 px-4 py-3 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <button id="mobile-menu-open" class="btn-secondary p-2">${iconSvg('menu', 'w-4 h-4')}</button>
+              <div class="min-w-0">
+                <p class="font-editorial text-xl text-[#25221E] leading-none">Elleio</p>
+                <p class="text-[11px] text-[#8B847A] truncate">${escapeHtml(activeBrand.shortName || activeBrand.name)}</p>
+              </div>
+            </div>
+            <select id="mobile-brand-select" class="studio-select w-auto text-xs py-1.5">
+              ${Object.keys(INITIAL_BRAND_SEEDS).map((bid) => {
+                const b = state.brands[bid] || INITIAL_BRAND_SEEDS[bid];
+                return `<option value="${bid}" ${state.activeBrandId === bid ? 'selected' : ''}>${escapeHtml(b.shortName || b.name)}</option>`;
+              }).join('')}
+            </select>
+          </header>
+
+          <!-- Mobile Slide Drawer -->
+          ${state.mobileMenuOpen ? `
+            <div class="fixed inset-0 z-40 lg:hidden flex">
+              <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-black/30"></div>
+              <div class="relative z-10 w-72 max-w-[85vw] bg-[#F4EFE6] h-full p-5 flex flex-col justify-between shadow-xl">
+                <div class="space-y-5">
+                  <div class="flex items-center justify-between">
+                    <p class="font-editorial text-2xl text-[#25221E]">Elleio Content Studio</p>
+                    <button id="mobile-menu-close" class="btn-secondary p-1.5">${iconSvg('x', 'w-4 h-4')}</button>
+                  </div>
+                  <nav class="space-y-1">
+                    ${NAV_ITEMS.map((item) => `
+                      <button data-nav="${item.id}" class="nav-item ${state.activeModule === item.id ? 'active' : ''}">
+                        ${iconSvg(item.icon, 'w-4 h-4')}
+                        <span>${escapeHtml(item.label)}</span>
+                      </button>
+                    `).join('')}
+                  </nav>
+                </div>
+                <div class="pt-4 border-t border-black/5">
+                  <p class="text-xs font-medium text-[#25221E]">${escapeHtml(state.user?.email || 'Ellea Ellena')}</p>
+                  <p class="text-[11px] text-[#8B847A]">Private Studio Mode</p>
+                </div>
+              </div>
+            </div>
+          ` : ''}
+
+          <!-- Main Content -->
+          <main class="flex-1 min-w-0 flex flex-col p-4 md:p-8 pb-24 lg:pb-8">
+            ${state.dbError ? `
+              <div class="mb-4 p-4 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-900 flex items-start gap-2.5">
+                ${iconSvg('alert', 'w-4 h-4 shrink-0 mt-0.5')}
+                <div>${escapeHtml(state.dbError)}</div>
+              </div>
+            ` : ''}
+
+            <div class="flex-1 max-w-6xl w-full mx-auto">
+              ${state.dataLoading ? `
+                <div class="glass-panel p-12 flex flex-col items-center justify-center gap-3 text-center">
+                  <div class="spinner text-[#84769E]"></div>
+                  <p class="text-sm text-[#5E5951]">Loading ${escapeHtml(activeBrand.name)} workspace...</p>
+                </div>
+              ` : renderActiveModuleContent()}
+            </div>
+
+            <footer class="mt-12 pt-5 border-t border-black/5 text-center text-xs text-[#8B847A]">
+              Made by Ellea Ellena | All Rights Reserved
+            </footer>
+          </main>
+
+          <!-- Mobile Bottom Nav -->
+          <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-[#FAF8F3]/95 backdrop-blur-md border-t border-black/10 px-2 py-1.5 flex items-center justify-around">
+            ${[
+              { id: 'dashboard', label: 'Home', icon: 'dashboard' },
+              { id: 'ai-director', label: 'AI', icon: 'director' },
+              { id: 'brainstorm', label: 'Studio', icon: 'brainstorm' },
+              { id: 'content-library', label: 'Library', icon: 'library' },
+              { id: 'planner', label: 'Planner', icon: 'calendar' }
+            ].map((b) => `
+              <button data-nav="${b.id}" class="flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-lg text-[10px] ${state.activeModule === b.id ? 'text-[#25221E] font-semibold bg-black/5' : 'text-[#8B847A]'}">
+                ${iconSvg(b.icon, 'w-4 h-4')}
+                <span>${b.label}</span>
+              </button>
+            `).join('')}
+          </nav>
+        </div>
+      `;
+    }
+
+    function render() {
+      const root = document.getElementById('app-root');
+      if (!root) return;
+
+      if (state.authLoading || !state.user) {
+        root.innerHTML = `
+          <div class="min-h-screen flex flex-col items-center justify-center p-6 text-center space-y-3">
+            <div class="spinner text-[#84769E]"></div>
+            <p class="font-editorial text-2xl text-[#25221E]">Elleio Content Studio</p>
+            <p class="text-xs text-[#8B847A]">Opening your studio workspace...</p>
+          </div>
+        `;
+        return;
+      }
+
+      root.innerHTML = renderAuthenticatedShell();
+      bindWorkspaceEvents();
+    }
+
+    /* =========================================================================
+       6. EVENT BINDINGS & CRUD ACTIONS
+       ========================================================================= */
+
+    function openDraftInEditor(draftId = null, prefill = null) {
+      if (draftId) {
+        const d = state.contentDrafts.find((x) => x.id === draftId);
+        if (!d) return;
+        state.library.editorDraftId = d.id;
+        state.library.editorForm = createEmptyEditorForm({
+          title: d.title || '',
+          status: d.status || 'draft',
+          platform: d.platform || 'Threads',
+          format: d.format || 'Short Post',
+          contentPillar: d.contentPillar || '',
+          povAngle: d.povAngle || '',
+          hook: d.hook || '',
+          body: d.body || '',
+          cta: d.cta || '',
+          tags: Array.isArray(d.tags) ? d.tags.join(', ') : (d.tags || ''),
+          notes: d.notes || ''
+        });
+      } else {
+        state.library.editorDraftId = null;
+        state.library.editorForm = createEmptyEditorForm(prefill || {});
+      }
+      state.library.editorOpen = true;
+      state.library.editorTab = 'ai';
+      state.library.aiSuggestion = null;
+      state.activeModule = 'content-library';
+      render();
+    }
+
+    function bindWorkspaceEvents() {
+      // Navigation & Brand Switching
+      document.querySelectorAll('[data-nav]').forEach((btn) => {
+        btn.onclick = () => {
+          state.activeModule = btn.dataset.nav;
+          state.mobileMenuOpen = false;
+          if (state.activeModule !== 'content-library') state.library.editorOpen = false;
+          render();
+        };
+      });
+
+      document.querySelectorAll('[data-switch-brand]').forEach((btn) => {
+        btn.onclick = () => switchBrand(btn.dataset.switchBrand);
+      });
+
+      const mobileSelect = document.getElementById('mobile-brand-select');
+      if (mobileSelect) mobileSelect.onchange = (e) => switchBrand(e.target.value);
+
+      const mOpen = document.getElementById('mobile-menu-open');
+      if (mOpen) mOpen.onclick = () => { state.mobileMenuOpen = true; render(); };
+      const mClose = document.getElementById('mobile-menu-close');
+      if (mClose) mClose.onclick = () => { state.mobileMenuOpen = false; render(); };
+      const mBackdrop = document.getElementById('mobile-drawer-backdrop');
+      if (mBackdrop) mBackdrop.onclick = () => { state.mobileMenuOpen = false; render(); };
+
+      // Dashboard quick actions
+      const dashNewDraft = document.getElementById('dash-new-draft');
+      if (dashNewDraft) dashNewDraft.onclick = () => openDraftInEditor(null);
+
+      document.querySelectorAll('[data-open-draft]').forEach((btn) => {
+        btn.onclick = () => openDraftInEditor(btn.dataset.openDraft);
+      });
+
+      // --- AI DIRECTOR EVENTS ---
+      document.querySelectorAll('[data-ai-tab]').forEach((btn) => {
+        btn.onclick = () => { state.aiTab = btn.dataset.aiTab; render(); };
+      });
+      document.querySelectorAll('[data-ai-role]').forEach((btn) => {
+        btn.onclick = () => { state.activeAiRole = btn.dataset.aiRole; render(); };
+      });
+
+      const aiInput = document.getElementById('ai-chat-input');
+      if (aiInput) aiInput.oninput = (e) => { state.aiChatInput = e.target.value; };
+
+      const aiClear = document.getElementById('ai-clear-chat');
+      if (aiClear) aiClear.onclick = () => {
+        state.aiRoleChats[`${state.activeBrandId}:${state.activeAiRole}`] = [];
+        render();
+      };
+
+      const aiSend = document.getElementById('ai-chat-send');
+      if (aiSend) aiSend.onclick = async () => {
+        const prompt = state.aiChatInput.trim();
+        if (!prompt) return;
+        const chatKey = `${state.activeBrandId}:${state.activeAiRole}`;
+        if (!state.aiRoleChats[chatKey]) state.aiRoleChats[chatKey] = [];
+        state.aiRoleChats[chatKey].push({ role: 'user', text: prompt });
+        state.aiChatInput = '';
+        state.aiLoading = true;
+        render();
+        try {
+          const reply = await callAiService({ roleId: state.activeAiRole, prompt });
+          state.aiRoleChats[chatKey].push({ role: 'assistant', text: reply });
+        } catch (err) {
+          showToast(err.message, 'error');
+        } finally {
+          state.aiLoading = false;
+          render();
+        }
+      };
+
+      document.querySelectorAll('[data-save-ai-draft]').forEach((btn) => {
+        btn.onclick = () => {
+          const idx = Number(btn.dataset.saveAiDraft);
+          const chatKey = `${state.activeBrandId}:${state.activeAiRole}`;
+          const msg = state.aiRoleChats[chatKey]?.[idx];
+          if (!msg) return;
+          openDraftInEditor(null, { title: `From ${AI_ROLES[state.activeAiRole]?.shortName || 'AI'}`, body: msg.text });
+        };
+      });
+
+      const aiModelSel = document.getElementById('ai-model-select');
+      if (aiModelSel) aiModelSel.onchange = (e) => { state.aiSettings.selectedModel = e.target.value; };
+      const aiModeSel = document.getElementById('ai-mode-select');
+      if (aiModeSel) aiModeSel.onchange = (e) => { state.aiSettings.transportMode = e.target.value; render(); };
+      const aiBackendUrl = document.getElementById('ai-backend-url');
+      if (aiBackendUrl) aiBackendUrl.oninput = (e) => { state.aiSettings.backendUrl = e.target.value; };
+      const aiTemp = document.getElementById('ai-temp-range');
+      if (aiTemp) aiTemp.oninput = (e) => { state.aiSettings.generationPreferences.temperature = Number(e.target.value); };
+      const aiGround = document.getElementById('ai-grounding-check');
+      if (aiGround) aiGround.onchange = (e) => { state.aiSettings.generationPreferences.enableSearchGrounding = e.target.checked; };
+
+      const keyInput = document.getElementById('ai-local-key-input');
+      if (keyInput) keyInput.oninput = (e) => { state.localKeyInput = e.target.value; };
+      const saveKeyBtn = document.getElementById('ai-save-local-key');
+      if (saveKeyBtn) saveKeyBtn.onclick = () => {
+        if (!state.localKeyInput.trim()) return showToast('Sila tampal Gemini API Key anda.', 'error');
+        setLocalGeminiKey(state.localKeyInput.trim());
+        state.localKeyInput = '';
+        state.aiSettings.transportMode = 'direct-key';
+        showToast('Gemini API Key disimpan di browser anda.', 'success');
+        render();
+      };
+      const clearKeyBtn = document.getElementById('ai-clear-local-key');
+      if (clearKeyBtn) clearKeyBtn.onclick = () => {
+        clearLocalGeminiKey();
+        showToast('Gemini API Key dipadam dari browser.', 'info');
+        render();
+      };
+
+      const saveAiSettings = document.getElementById('ai-save-settings');
+      if (saveAiSettings) saveAiSettings.onclick = async () => {
+        try {
+          await setDoc(getUserDoc('aiSettings', 'default'), {
+            ...state.aiSettings,
+            ownerId: state.user.uid,
+            updatedAt: serverTimestamp()
+          }, { merge: true });
+          showToast('AI Settings saved.', 'success');
+        } catch (err) {
+          showToast(err.message, 'error');
+        }
+      };
+
+      const testConn = document.getElementById('ai-test-conn');
+      if (testConn) testConn.onclick = async () => {
+        state.aiLoading = true;
+        state.aiTestResult = null;
+        render();
+        const t0 = performance.now();
+        try {
+          const reply = await callAiService({
+            roleId: 'brainstorm_partner',
+            prompt: 'Reply in one short friendly sentence confirming you received the active Brand DNA.'
+          });
+          const ms = Math.round(performance.now() - t0);
+          state.aiTestResult = { ok: true, message: `Connected (${ms}ms): ${reply}` };
+        } catch (err) {
+          state.aiTestResult = { ok: false, message: err.message };
+        } finally {
+          state.aiLoading = false;
+          render();
+        }
+      };
+
+      // --- BRAINSTORM STUDIO EVENTS ---
+      const bsDump = document.getElementById('bs-dump-input');
+      if (bsDump) bsDump.oninput = (e) => { state.brainstorm.brainDump = e.target.value; };
+      const bsReset = document.getElementById('bs-reset');
+      if (bsReset) bsReset.onclick = () => { resetTransientWorkspaces(); render(); };
+
+      const bsAnalyse = document.getElementById('bs-analyse-btn');
+      if (bsAnalyse) bsAnalyse.onclick = async () => {
+        if (!state.brainstorm.brainDump.trim()) return showToast('Tulis fikiran mentah anda dahulu.', 'error');
+        state.brainstorm.loading = true;
+        render();
+        try {
+          const raw = await callAiService({
+            roleId: 'brainstorm_partner',
+            expectJson: true,
+            prompt: `Analyse this brain dump and generate 4 distinct content angles for the active brand.
+Return ONLY valid JSON with this shape:
+{
+  "summary": "2-3 sentence editorial analysis",
+  "questions": ["follow-up question 1", "follow-up question 2"],
+  "angles": [
+    { "title": "short title", "pillar": "matching brand pillar", "angle": "clear 2 sentence perspective", "hookIdea": "natural opening hook in brand language" }
+  ]
+}
+
+Brain dump:
+${state.brainstorm.brainDump}`
+          });
+          const parsed = parseJsonSafe(raw);
+          state.brainstorm.analysis = { summary: parsed.summary || '', questions: parsed.questions || [] };
+          state.brainstorm.angles = Array.isArray(parsed.angles) ? parsed.angles : [];
+        } catch (err) {
+          showToast(err.message, 'error');
+        } finally {
+          state.brainstorm.loading = false;
+          render();
+        }
+      };
+
+      document.querySelectorAll('[data-bs-save-idea]').forEach((btn) => {
+        btn.onclick = async () => {
+          const a = state.brainstorm.angles[Number(btn.dataset.bsSaveIdea)];
+          if (!a) return;
+          try {
+            await addDoc(getUserCol('contentIdeas'), {
+              ownerId: state.user.uid,
+              brandId: state.activeBrandId,
+              title: a.title,
+              contentPillar: a.pillar || '',
+              angle: a.angle || '',
+              hookIdea: a.hookIdea || '',
+              status: 'idea',
+              createdAt: serverTimestamp(),
+              updatedAt: serverTimestamp()
+            });
+            showToast('Idea saved to Content Library.', 'success');
+          } catch (err) { showToast(err.message, 'error'); }
+        };
+      });
+
+      document.querySelectorAll('[data-bs-draft-angle]').forEach((btn) => {
+        btn.onclick = () => {
+          const a = state.brainstorm.angles[Number(btn.dataset.bsDraftAngle)];
+          if (!a) return;
+          openDraftInEditor(null, { title: a.title, contentPillar: a.pillar || '', povAngle: a.angle || '', hook: a.hookIdea || '' });
+        };
+      });
+
+      const bsChatInput = document.getElementById('bs-chat-input');
+      if (bsChatInput) bsChatInput.oninput = (e) => { state.brainstorm.chatInput = e.target.value; };
+      const bsChatSend = document.getElementById('bs-chat-send');
+      if (bsChatSend) bsChatSend.onclick = async () => {
+        const msg = state.brainstorm.chatInput.trim();
+        if (!msg) return;
+        state.brainstorm.chatHistory.push({ role: 'user', text: msg });
+        state.brainstorm.chatInput = '';
+        state.brainstorm.loading = true;
+        render();
+        try {
+          const reply = await callAiService({
+            roleId: 'brainstorm_partner',
+            extraContext: `Current Brain Dump: ${state.brainstorm.brainDump}`,
+            prompt: msg
+          });
+          state.brainstorm.chatHistory.push({ role: 'assistant', text: reply });
+        } catch (err) { showToast(err.message, 'error'); }
+        finally { state.brainstorm.loading = false; render(); }
+      };
+
+      const bsSaveSession = document.getElementById('bs-save-session');
+      if (bsSaveSession) bsSaveSession.onclick = async () => {
+        if (!state.brainstorm.brainDump.trim()) return showToast('Nothing to save yet.', 'error');
+        try {
+          await addDoc(getUserCol('brainstormSessions'), {
+            ownerId: state.user.uid,
+            brandId: state.activeBrandId,
+            title: state.brainstorm.brainDump.slice(0, 70),
+            brainDump: state.brainstorm.brainDump,
+            analysis: state.brainstorm.analysis,
+            angles: state.brainstorm.angles,
+            chatHistory: state.brainstorm.chatHistory,
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp()
+          });
+          showToast('Brainstorm session saved.', 'success');
+        } catch (err) { showToast(err.message, 'error'); }
+      };
+
+      document.querySelectorAll('[data-bs-load]').forEach((btn) => {
+        btn.onclick = () => {
+          const s = state.brainstormSessions.find((x) => x.id === btn.dataset.bsLoad);
+          if (!s) return;
+          state.brainstorm = {
+            brainDump: s.brainDump || '',
+            analysis: s.analysis || null,
+            angles: s.angles || [],
+            selectedAngleIds: [],
+            chatHistory: s.chatHistory || [],
+            chatInput: '',
+            loading: false,
+            activeSessionId: s.id
+          };
+          render();
+        };
+      });
+
+      document.querySelectorAll('[data-bs-del]').forEach((btn) => {
+        btn.onclick = () => openConfirmModal('Delete Session', 'Remove this brainstorm session permanently?', async () => {
+          await deleteDoc(getUserDoc('brainstormSessions', btn.dataset.bsDel));
+          showToast('Session deleted.', 'info');
+        }, 'Delete');
+      });
+
+      // --- POV GENERATOR & THREADS WRITER ---
+      const povSubj = document.getElementById('pov-subject');
+      if (povSubj) povSubj.oninput = (e) => { state.pov.subject = e.target.value; };
+      const povPillar = document.getElementById('pov-pillar');
+      if (povPillar) povPillar.onchange = (e) => { state.pov.pillar = e.target.value; };
+      const povGoal = document.getElementById('pov-goal');
+      if (povGoal) povGoal.oninput = (e) => { state.pov.goal = e.target.value; };
+
+      const povGen = document.getElementById('pov-generate-btn');
+      if (povGen) povGen.onclick = async () => {
+        if (!state.pov.subject.trim()) return showToast('Enter a topic or observation first.', 'error');
+        state.pov.loading = true;
+        render();
+        try {
+          const raw = await callAiService({
+            roleId: 'pov_strategist',
+            expectJson: true,
+            prompt: `Generate 3 strong, distinct POV concepts for the active brand.
+Topic: ${state.pov.subject}
+Pillar: ${state.pov.pillar || 'Choose best fit'}
+Goal: ${state.pov.goal}
+Return ONLY valid JSON:
+{ "concepts": [ { "title": "...", "pillar": "...", "argument": "central thesis", "nuance": "why it matters to the audience" } ] }`
+          });
+          const parsed = parseJsonSafe(raw);
+          state.pov.concepts = Array.isArray(parsed.concepts) ? parsed.concepts : [];
+        } catch (err) { showToast(err.message, 'error'); }
+        finally { state.pov.loading = false; render(); }
+      };
+
+      document.querySelectorAll('[data-pov-save-idea]').forEach((btn) => {
+        btn.onclick = async () => {
+          const c = state.pov.concepts[Number(btn.dataset.povSaveIdea)];
+          if (!c) return;
+          await addDoc(getUserCol('contentIdeas'), {
+            ownerId: state.user.uid,
+            brandId: state.activeBrandId,
+            title: c.title,
+            contentPillar: c.pillar || state.pov.pillar || '',
+            angle: c.argument,
+            summary: c.nuance || '',
+            status: 'idea',
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp()
+          });
+          showToast('POV saved as Idea.', 'success');
+        };
+      });
+
+      document.querySelectorAll('[data-pov-writer]').forEach((btn) => {
+        btn.onclick = () => {
+          state.pov.writerSource = state.pov.concepts[Number(btn.dataset.povWriter)];
+          state.pov.writerOpen = true;
+          state.pov.writerVariations = [];
+          render();
+        };
+      });
+
+      const wFmt = document.getElementById('writer-format');
+      if (wFmt) wFmt.onchange = (e) => { state.pov.writerFormat = e.target.value; };
+      const wClose = document.getElementById('writer-close-btn');
+      if (wClose) wClose.onclick = () => { state.pov.writerOpen = false; render(); };
+
+      const wGen = document.getElementById('writer-generate-btn');
+      if (wGen) wGen.onclick = async () => {
+        if (!state.pov.writerSource) return;
+        state.pov.writerLoading = true;
+        render();
+        try {
+          const raw = await callAiService({
+            roleId: 'content_writer',
+            expectJson: true,
+            prompt: `Write 3 distinct Threads post variations (A, B, C) in the active brand's exact natural language.
+POV Title: ${state.pov.writerSource.title}
+Argument: ${state.pov.writerSource.argument}
+Format: ${state.pov.writerFormat}
+Return ONLY valid JSON:
+{ "variations": [ { "label": "e.g. Conversational Story", "hook": "opening hook only", "body": "main post body without repeating hook", "suggestedCta": "soft closing question" } ] }`
+          });
+          const parsed = parseJsonSafe(raw);
+          state.pov.writerVariations = Array.isArray(parsed.variations) ? parsed.variations : [];
+        } catch (err) { showToast(err.message, 'error'); }
+        finally { state.pov.writerLoading = false; render(); }
+      };
+
+      document.querySelectorAll('[data-save-variation]').forEach((btn) => {
+        btn.onclick = async () => {
+          const v = state.pov.writerVariations[Number(btn.dataset.saveVariation)];
+          if (!v) return;
+          const docRef = await addDoc(getUserCol('contentDrafts'), {
+            ownerId: state.user.uid,
+            brandId: state.activeBrandId,
+            title: `${state.pov.writerSource?.title || 'Threads Draft'} (${v.label || 'Variation'})`,
+            platform: 'Threads',
+            format: state.pov.writerFormat,
+            contentPillar: state.pov.writerSource?.pillar || state.pov.pillar || '',
+            povAngle: state.pov.writerSource?.argument || '',
+            hook: v.hook || '',
+            body: v.body || '',
+            cta: v.suggestedCta || '',
+            status: 'draft',
+            tags: [],
+            notes: '',
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp()
+          });
+          showToast('Variation saved as Draft.', 'success');
+          setTimeout(() => openDraftInEditor(docRef.id), 250);
+        };
+      });
+
+      // --- CONTENT LIBRARY & EDITOR ---
+      document.querySelectorAll('[data-lib-subtab]').forEach((btn) => {
+        btn.onclick = () => { state.library.subTab = btn.dataset.libSubtab; render(); };
+      });
+      const libNew = document.getElementById('lib-new-draft');
+      if (libNew) libNew.onclick = () => openDraftInEditor(null);
+      const libSearch = document.getElementById('lib-search');
+      if (libSearch) libSearch.oninput = (e) => { state.library.search = e.target.value; render(); };
+      const libStatus = document.getElementById('lib-status-filter');
+      if (libStatus) libStatus.onchange = (e) => { state.library.statusFilter = e.target.value; render(); };
+      const libPlat = document.getElementById('lib-platform-filter');
+      if (libPlat) libPlat.onchange = (e) => { state.library.platformFilter = e.target.value; render(); };
+      document.querySelectorAll('[data-lib-view]').forEach((btn) => {
+        btn.onclick = () => { state.library.viewMode = btn.dataset.libView; render(); };
+      });
+
+      document.querySelectorAll('[data-dup-draft]').forEach((btn) => {
+        btn.onclick = async () => {
+          const d = state.contentDrafts.find((x) => x.id === btn.dataset.dupDraft);
+          if (!d) return;
+          const copy = { ...d };
+          delete copy.id;
+          await addDoc(getUserCol('contentDrafts'), {
+            ...copy,
+            title: `${d.title || 'Draft'} (Copy)`,
+            status: 'draft',
+            ownerId: state.user.uid,
+            brandId: state.activeBrandId,
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp()
+          });
+          showToast('Draft duplicated.', 'success');
+        };
+      });
+
+      document.querySelectorAll('[data-del-draft]').forEach((btn) => {
+        btn.onclick = () => openConfirmModal('Delete Draft', 'Permanently delete this draft?', async () => {
+          await deleteDoc(getUserDoc('contentDrafts', btn.dataset.delDraft));
+          showToast('Draft deleted.', 'info');
+        }, 'Delete');
+      });
+
+      document.querySelectorAll('[data-promote-idea]').forEach((btn) => {
+        btn.onclick = () => {
+          const idea = state.contentIdeas.find((x) => x.id === btn.dataset.promoteIdea);
+          if (!idea) return;
+          openDraftInEditor(null, { title: idea.title || '', contentPillar: idea.contentPillar || '', povAngle: idea.angle || '', hook: idea.hookIdea || '' });
+        };
+      });
+
+      document.querySelectorAll('[data-del-idea]').forEach((btn) => {
+        btn.onclick = () => openConfirmModal('Delete Idea', 'Remove this saved idea?', async () => {
+          await deleteDoc(getUserDoc('contentIdeas', btn.dataset.delIdea));
+          showToast('Idea removed.', 'info');
+        }, 'Delete');
+      });
+
+      // Editor inputs
+      const edBack = document.getElementById('editor-back');
+      if (edBack) edBack.onclick = () => { state.library.editorOpen = false; render(); };
+      const bindEd = (id, key) => {
+        const el = document.getElementById(id);
+        if (el) el.oninput = (e) => { state.library.editorForm[key] = e.target.value; };
+      };
+      bindEd('ed-title', 'title');
+      bindEd('ed-status', 'status');
+      bindEd('ed-platform', 'platform');
+      bindEd('ed-format', 'format');
+      bindEd('ed-pillar', 'contentPillar');
+      bindEd('ed-angle', 'povAngle');
+      bindEd('ed-hook', 'hook');
+      bindEd('ed-body', 'body');
+      bindEd('ed-cta', 'cta');
+      bindEd('ed-tags', 'tags');
+      bindEd('ed-notes', 'notes');
+
+      document.querySelectorAll('[data-ed-tab]').forEach((btn) => {
+        btn.onclick = () => { state.library.editorTab = btn.dataset.edTab; render(); };
+      });
+
+      const edSave = document.getElementById('editor-save');
+      if (edSave) edSave.onclick = async () => {
+        const f = state.library.editorForm;
+        const payload = {
+          ownerId: state.user.uid,
+          brandId: state.activeBrandId,
+          title: f.title.trim() || 'Untitled Draft',
+          status: f.status,
+          platform: f.platform,
+          format: f.format,
+          contentPillar: f.contentPillar,
+          povAngle: f.povAngle,
+          hook: f.hook,
+          body: f.body,
+          cta: f.cta,
+          tags: f.tags.split(',').map((t) => t.trim()).filter(Boolean),
+          notes: f.notes,
+          updatedAt: serverTimestamp()
+        };
+        try {
+          if (state.library.editorDraftId) {
+            const existing = state.contentDrafts.find((x) => x.id === state.library.editorDraftId);
+            if (existing) {
+              await addDoc(getUserCol('contentVersions'), {
+                ownerId: state.user.uid,
+                brandId: state.activeBrandId,
+                draftId: existing.id,
+                title: existing.title || '',
+                hook: existing.hook || '',
+                body: existing.body || '',
+                cta: existing.cta || '',
+                createdAt: serverTimestamp(),
+                updatedAt: serverTimestamp()
+              });
+            }
+            await updateDoc(getUserDoc('contentDrafts', state.library.editorDraftId), payload);
+            showToast('Draft updated & version snapshot saved.', 'success');
+          } else {
+            const ref = await addDoc(getUserCol('contentDrafts'), { ...payload, createdAt: serverTimestamp() });
+            state.library.editorDraftId = ref.id;
+            showToast('New draft saved.', 'success');
+          }
+          render();
+        } catch (err) { showToast(err.message, 'error'); }
+      };
+
+      document.querySelectorAll('[data-ed-ai]').forEach((btn) => {
+        btn.onclick = async () => {
+          const action = btn.dataset.edAi;
+          const f = state.library.editorForm;
+          const prompts = {
+            hook: `Suggest 3 stronger, more natural hooks for this draft:\nHook: ${f.hook}\nBody: ${f.body}`,
+            natural: `Rewrite this draft so it sounds even more natural, human, and aligned with the brand voice:\nHook: ${f.hook}\nBody: ${f.body}\nCTA: ${f.cta}`,
+            shorten: `Tighten this draft for Threads while keeping the sharpest insight:\nHook: ${f.hook}\nBody: ${f.body}`,
+            critique: `Critique this draft honestly on perspective strength, hook, clarity, naturalness, and generic AI phrasing:\nHook: ${f.hook}\nBody: ${f.body}\nCTA: ${f.cta}`
+          };
+          state.library.aiLoading = true;
+          render();
+          try {
+            state.library.aiSuggestion = await callAiService({
+              roleId: action === 'critique' ? 'content_critic' : 'content_writer',
+              prompt: prompts[action]
+            });
+          } catch (err) { showToast(err.message, 'error'); }
+          finally { state.library.aiLoading = false; render(); }
+        };
+      });
+
+      const edApplyAi = document.getElementById('ed-apply-ai');
+      if (edApplyAi) edApplyAi.onclick = () => {
+        state.library.editorForm.body = `${state.library.editorForm.body}\n\n${state.library.aiSuggestion}`.trim();
+        state.library.aiSuggestion = null;
+        showToast('Suggestion appended to Body. Remember to Save Draft.', 'info');
+        render();
+      };
+      const edDismissAi = document.getElementById('ed-dismiss-ai');
+      if (edDismissAi) edDismissAi.onclick = () => { state.library.aiSuggestion = null; render(); };
+
+      document.querySelectorAll('[data-restore-version]').forEach((btn) => {
+        btn.onclick = () => {
+          const v = state.contentVersions.find((x) => x.id === btn.dataset.restoreVersion);
+          if (!v) return;
+          state.library.editorForm.hook = v.hook || '';
+          state.library.editorForm.body = v.body || '';
+          state.library.editorForm.cta = v.cta || '';
+          showToast('Version restored into editor. Click Save Draft to persist.', 'info');
+          render();
+        };
+      });
+
+      // --- CONTENT PLANNER ---
+      const shiftAnchor = (days) => {
+        const d = new Date(state.planner.anchorDate + 'T00:00:00');
+        d.setDate(d.getDate() + days);
+        state.planner.anchorDate = d.toISOString().slice(0, 10);
+        render();
+      };
+      const plPrev = document.getElementById('pl-prev');
+      if (plPrev) plPrev.onclick = () => shiftAnchor(-7);
+      const plNext = document.getElementById('pl-next');
+      if (plNext) plNext.onclick = () => shiftAnchor(7);
+      const plToday = document.getElementById('pl-today');
+      if (plToday) plToday.onclick = () => { state.planner.anchorDate = new Date().toISOString().slice(0, 10); render(); };
+
+      const openSlotModal = (dateIso) => {
+        state.planner.slotForm = { title: '', draftId: '', scheduledDate: dateIso || state.planner.anchorDate, scheduledTime: '10:00', platform: 'Threads', status: 'scheduled', notes: '' };
+        state.planner.slotModalOpen = true;
+        render();
+      };
+      const plAdd = document.getElementById('pl-add-slot');
+      if (plAdd) plAdd.onclick = () => openSlotModal(state.planner.anchorDate);
+      document.querySelectorAll('[data-pl-quick-add]').forEach((btn) => {
+        btn.onclick = () => openSlotModal(btn.dataset.plQuickAdd);
+      });
+
+      const slotDraft = document.getElementById('slot-draft');
+      if (slotDraft) slotDraft.onchange = (e) => {
+        const d = state.contentDrafts.find((x) => x.id === e.target.value);
+        state.planner.slotForm.draftId = e.target.value;
+        if (d) {
+          state.planner.slotForm.title = d.title || '';
+          state.planner.slotForm.platform = d.platform || 'Threads';
+        }
+        render();
+      };
+      const slotTitle = document.getElementById('slot-title');
+      if (slotTitle) slotTitle.oninput = (e) => { state.planner.slotForm.title = e.target.value; };
+      const slotDate = document.getElementById('slot-date');
+      if (slotDate) slotDate.onchange = (e) => { state.planner.slotForm.scheduledDate = e.target.value; };
+      const slotTime = document.getElementById('slot-time');
+      if (slotTime) slotTime.onchange = (e) => { state.planner.slotForm.scheduledTime = e.target.value; };
+      const slotPlat = document.getElementById('slot-platform');
+      if (slotPlat) slotPlat.onchange = (e) => { state.planner.slotForm.platform = e.target.value; };
+
+      const slotCancel = document.getElementById('slot-cancel');
+      if (slotCancel) slotCancel.onclick = () => { state.planner.slotModalOpen = false; render(); };
+      const slotSave = document.getElementById('slot-save');
+      if (slotSave) slotSave.onclick = async () => {
+        const sf = state.planner.slotForm;
+        if (!sf.title.trim()) return showToast('Enter a slot title.', 'error');
+        await addDoc(getUserCol('contentCalendar'), {
+          ...sf,
+          ownerId: state.user.uid,
+          brandId: state.activeBrandId,
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp()
+        });
+        if (sf.draftId) {
+          await updateDoc(getUserDoc('contentDrafts', sf.draftId), { status: 'scheduled', updatedAt: serverTimestamp() }).catch(() => {});
+        }
+        state.planner.slotModalOpen = false;
+        showToast('Scheduled in Content Planner.', 'success');
+        render();
+      };
+
+      document.querySelectorAll('[data-pl-del]').forEach((btn) => {
+        btn.onclick = () => openConfirmModal('Remove Slot', 'Delete this scheduled slot?', async () => {
+          await deleteDoc(getUserDoc('contentCalendar', btn.dataset.plDel));
+          showToast('Slot removed.', 'info');
+        }, 'Delete');
+      });
+
+      document.querySelectorAll('[data-pl-publish]').forEach((btn) => {
+        btn.onclick = () => {
+          const s = state.contentCalendar.find((x) => x.id === btn.dataset.plPublish);
+          if (!s) return;
+          state.planner.publishForm = {
+            contentId: s.draftId || '',
+            calendarSlotId: s.id,
+            title: s.title || '',
+            platform: s.platform || 'Threads',
+            publishedAt: new Date().toISOString().slice(0, 10),
+            postUrl: '',
+            notes: ''
+          };
+          state.planner.publishModalOpen = true;
+          render();
+        };
+      });
+
+      const pubTitle = document.getElementById('pub-title');
+      if (pubTitle) pubTitle.oninput = (e) => { state.planner.publishForm.title = e.target.value; };
+      const pubDate = document.getElementById('pub-date');
+      if (pubDate) pubDate.onchange = (e) => { state.planner.publishForm.publishedAt = e.target.value; };
+      const pubPlat = document.getElementById('pub-platform');
+      if (pubPlat) pubPlat.onchange = (e) => { state.planner.publishForm.platform = e.target.value; };
+      const pubUrl = document.getElementById('pub-url');
+      if (pubUrl) pubUrl.oninput = (e) => { state.planner.publishForm.postUrl = e.target.value; };
+      const pubCancel = document.getElementById('pub-cancel');
+      if (pubCancel) pubCancel.onclick = () => { state.planner.publishModalOpen = false; render(); };
+
+      const pubSave = document.getElementById('pub-save');
+      if (pubSave) pubSave.onclick = async () => {
+        const pf = state.planner.publishForm;
+        if (!pf.title.trim()) return showToast('Enter post title.', 'error');
+        await addDoc(getUserCol('publishedPosts'), {
+          ...pf,
+          ownerId: state.user.uid,
+          brandId: state.activeBrandId,
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp()
+        });
+        if (pf.calendarSlotId) {
+          await updateDoc(getUserDoc('contentCalendar', pf.calendarSlotId), { status: 'published', updatedAt: serverTimestamp() }).catch(() => {});
+        }
+        if (pf.contentId) {
+          await updateDoc(getUserDoc('contentDrafts', pf.contentId), { status: 'published', updatedAt: serverTimestamp() }).catch(() => {});
+        }
+        state.planner.publishModalOpen = false;
+        showToast('Published post logged to Analytics.', 'success');
+        render();
+      };
+
+      // --- ANALYTICS ---
+      const anManualPub = document.getElementById('an-manual-publish');
+      if (anManualPub) anManualPub.onclick = () => {
+        state.planner.publishForm = { contentId: '', calendarSlotId: '', title: '', platform: 'Threads', publishedAt: new Date().toISOString().slice(0, 10), postUrl: '', notes: '' };
+        state.activeModule = 'planner';
+        state.planner.publishModalOpen = true;
+        render();
+      };
+
+      document.querySelectorAll('[data-add-snapshot]').forEach((btn) => {
+        btn.onclick = () => {
+          state.analytics.snapshotForm = { publishedPostId: btn.dataset.addSnapshot, views: '', likes: '', replies: '', reposts: '', quotes: '', profileVisits: '', follows: '', linkClicks: '', conversions: '', notes: '' };
+          state.analytics.snapshotModalOpen = true;
+          render();
+        };
+      });
+
+      ['views', 'likes', 'replies', 'reposts', 'linkClicks', 'conversions'].forEach((k) => {
+        const el = document.getElementById(`snap-${k}`);
+        if (el) el.oninput = (e) => { state.analytics.snapshotForm[k] = e.target.value; };
+      });
+      const snapCancel = document.getElementById('snap-cancel');
+      if (snapCancel) snapCancel.onclick = () => { state.analytics.snapshotModalOpen = false; render(); };
+      const snapSave = document.getElementById('snap-save');
+      if (snapSave) snapSave.onclick = async () => {
+        const sf = state.analytics.snapshotForm;
+        const parseNum = (v) => (v === '' || v === null || v === undefined ? null : Number(v));
+        await addDoc(getUserCol('performanceRecords'), {
+          ownerId: state.user.uid,
+          brandId: state.activeBrandId,
+          publishedPostId: sf.publishedPostId,
+          views: parseNum(sf.views),
+          likes: parseNum(sf.likes),
+          replies: parseNum(sf.replies),
+          reposts: parseNum(sf.reposts),
+          linkClicks: parseNum(sf.linkClicks),
+          conversions: parseNum(sf.conversions),
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp()
+        });
+        state.analytics.snapshotModalOpen = false;
+        showToast('Performance snapshot recorded.', 'success');
+        render();
+      };
+
+      const anQ = document.getElementById('an-question');
+      if (anQ) anQ.oninput = (e) => { state.analytics.analystQuestion = e.target.value; };
+      const anAsk = document.getElementById('an-ask-btn');
+      if (anAsk) anAsk.onclick = async () => {
+        const stats = computeBrandAnalytics();
+        state.analytics.analystLoading = true;
+        render();
+        try {
+          const summaryData = JSON.stringify({
+            publishedCount: stats.postCount,
+            totals: stats.totals,
+            posts: stats.posts.slice(0, 15).map((p) => ({ title: p.title, platform: p.platform, date: p.publishedAt, latestMetrics: stats.latestByPost[p.id] || null }))
+          });
+          state.analytics.analystResponse = await callAiService({
+            roleId: 'performance_analyst',
+            extraContext: `ACTUAL STORED FIRESTORE DATA:\n${summaryData}`,
+            prompt: state.analytics.analystQuestion.trim() || 'Review our recorded performance honestly. Highlight real evidence, call out if data is insufficient, and propose 2 grounded content experiments.'
+          });
+        } catch (err) { showToast(err.message, 'error'); }
+        finally { state.analytics.analystLoading = false; render(); }
+      };
+
+      // --- BRAND DNA & SETTINGS ---
+      document.querySelectorAll('[data-dna-tab]').forEach((btn) => {
+        btn.onclick = () => { state.dnaTab = btn.dataset.dnaTab; render(); };
+      });
+      const bindDna = (id, key) => {
+        const el = document.getElementById(id);
+        if (el) el.oninput = (e) => { state.dnaForm[key] = e.target.value; state.dnaDirty = true; };
+      };
+      bindDna('dna-name', 'name');
+      bindDna('dna-language', 'language');
+      bindDna('dna-identity', 'identity');
+      bindDna('dna-audience', 'audienceText');
+      bindDna('dna-prefs', 'writingPreferencesText');
+      bindDna('dna-voice', 'voiceText');
+
+      const addPillar = document.getElementById('dna-add-pillar');
+      if (addPillar) addPillar.onclick = () => {
+        state.dnaForm.contentPillars.push({ id: `p-${Date.now()}`, title: '', description: '' });
+        state.dnaDirty = true;
+        render();
+      };
+      document.querySelectorAll('[data-pillar-title]').forEach((el) => {
+        el.oninput = (e) => { state.dnaForm.contentPillars[Number(el.dataset.pillarTitle)].title = e.target.value; state.dnaDirty = true; };
+      });
+      document.querySelectorAll('[data-pillar-desc]').forEach((el) => {
+        el.oninput = (e) => { state.dnaForm.contentPillars[Number(el.dataset.pillarDesc)].description = e.target.value; state.dnaDirty = true; };
+      });
+      document.querySelectorAll('[data-del-pillar]').forEach((btn) => {
+        btn.onclick = () => { state.dnaForm.contentPillars.splice(Number(btn.dataset.delPillar), 1); state.dnaDirty = true; render(); };
+      });
+
+      const addProd = document.getElementById('dna-add-product');
+      if (addProd) addProd.onclick = () => {
+        state.dnaForm.products.push({ id: `prod-${Date.now()}`, name: '', targetAge: '', description: '' });
+        state.dnaDirty = true;
+        render();
+      };
+      document.querySelectorAll('[data-prod-name]').forEach((el) => {
+        el.oninput = (e) => { state.dnaForm.products[Number(el.dataset.prodName)].name = e.target.value; state.dnaDirty = true; };
+      });
+      document.querySelectorAll('[data-prod-age]').forEach((el) => {
+        el.oninput = (e) => { state.dnaForm.products[Number(el.dataset.prodAge)].targetAge = e.target.value; state.dnaDirty = true; };
+      });
+      document.querySelectorAll('[data-prod-desc]').forEach((el) => {
+        el.oninput = (e) => { state.dnaForm.products[Number(el.dataset.prodDesc)].description = e.target.value; state.dnaDirty = true; };
+      });
+      document.querySelectorAll('[data-del-prod]').forEach((btn) => {
+        btn.onclick = () => { state.dnaForm.products.splice(Number(btn.dataset.delProd), 1); state.dnaDirty = true; render(); };
+      });
+
+      const dnaDiscard = document.getElementById('dna-discard');
+      if (dnaDiscard) dnaDiscard.onclick = () => { syncDnaFormFromBrand(); render(); showToast('Changes discarded.', 'info'); };
+
+      const dnaSave = document.getElementById('dna-save');
+      if (dnaSave) dnaSave.onclick = async () => {
+        const f = state.dnaForm;
+        try {
+          await setDoc(getUserDoc('brands', state.activeBrandId), {
+            brandId: state.activeBrandId,
+            ownerId: state.user.uid,
+            name: f.name.trim() || getActiveBrand().name,
+            shortName: f.shortName || getActiveBrand().shortName,
+            identity: f.identity.trim(),
+            language: f.language.trim(),
+            audience: f.audienceText.split('\n').map((x) => x.trim()).filter(Boolean),
+            voice: f.voiceText.split(',').map((x) => x.trim()).filter(Boolean),
+            writingPreferences: f.writingPreferencesText.split('\n').map((x) => x.trim()).filter(Boolean),
+            contentPillars: f.contentPillars.filter((p) => p.title.trim()),
+            products: f.products.filter((p) => p.name.trim()),
+            updatedAt: serverTimestamp()
+          }, { merge: true });
+          state.dnaDirty = false;
+          showToast('Brand DNA saved to Firestore.', 'success');
+        } catch (err) { showToast(err.message, 'error'); }
+      };
+
+      const copyRules = document.getElementById('copy-rules-btn');
+      if (copyRules) copyRules.onclick = () => {
+        navigator.clipboard?.writeText(FIRESTORE_RULES_TEMPLATE);
+        showToast('Firestore Rules copied.', 'success');
+      };
+    }
+
+    /* =========================================================================
+       7. DIRECT STUDIO BOOT (NO LOGIN SCREEN)
+       ========================================================================= */
+
+    window.addEventListener('load', async () => {
+      initFirebaseServices();
+
+      if (!state.firebaseReady || !db) {
+        state.authLoading = false;
+        state.user = DIRECT_OWNER_USER;
+        render();
+        return;
+      }
+
+      let booted = false;
+      const startDirectSession = async (userObj) => {
+        if (booted) return;
+        booted = true;
+        state.user = userObj;
+        state.authLoading = false;
+        render();
+        await seedInitialWorkspaceIfNeeded(userObj);
+        subscribeToWorkspaceData(userObj);
+      };
+
+      if (state.sandboxTokenAvailable && auth) {
+        onAuthStateChanged(auth, async (user) => {
+          if (user) await startDirectSession(user);
+        });
+        try {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } catch (_) {
+          await startDirectSession(DIRECT_OWNER_USER);
+        }
+        return;
+      }
+
+      await startDirectSession(DIRECT_OWNER_USER);
+    });
+  </script>
+</body>
+</html>
